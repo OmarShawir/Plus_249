@@ -1,0 +1,1514 @@
+{
+  "stats": {
+    "videos": 34,
+    "exams": 51,
+    "worksheets": 51,
+    "subjects": 17
+  },
+  "categories": [
+    {
+      "id": "core",
+      "title": "المواد الأساسية",
+      "subtitle": "المواد التي يدرسها جميع الطلاب",
+      "color": "teal",
+      "subjects": ["arabic-lit", "rhetoric", "grammar", "english", "islamic"]
+    },
+    {
+      "id": "science",
+      "title": "المسار العلمي",
+      "subtitle": "مواد القسم العلمي (علوم وتكنولوجيا)",
+      "color": "blue",
+      "subjects": ["physics", "chemistry", "biology", "math-science", "engineering", "computer"]
+    },
+    {
+      "id": "arts",
+      "title": "المسار الأدبي",
+      "subtitle": "مواد القسم الأدبي (آداب وإنسانيات)",
+      "color": "purple",
+      "subjects": ["math-arts", "geography", "history", "french", "arts-design", "islamic-studies"]
+    }
+  ],
+  "subjects": {
+    "arabic-lit": {
+      "id": "arabic-lit",
+      "title": "مطالعة وأدب",
+      "icon": "📖",
+      "color": "#007EA7",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب مطالعة وأدب",
+            "subtitle": "الكتاب الرسمي للمنهج السوداني",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "12.4 MB",
+            "lastUpdated": "2024-01-15"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "القسم العربي - ورقة عمل ١",
+            "subtitle": "تدريبات النصوص الأدبية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.1 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "الأدب العربي - ورقة عمل ١",
+            "subtitle": "أسئلة الشعر والنثر",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.8 MB",
+            "lastUpdated": "2024-02-15"
+          },
+          {
+            "id": "w3",
+            "title": "الأدب الحديث - ورقة عمل ١",
+            "subtitle": "نصوص معاصرة وتحليل",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.5 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان مطالعة وأدب 2024",
+            "subtitle": "الدورة الأولى",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.9 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان مطالعة وأدب 2023",
+            "subtitle": "الدورة الأولى",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e3",
+            "title": "امتحان مطالعة وأدب 2022",
+            "subtitle": "الدورة الأولى",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.7 MB",
+            "lastUpdated": "2022-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "شرح القصيدة العباسية",
+            "subtitle": "شرح تفصيلي مع التحليل",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "45:20",
+            "lastUpdated": "2024-01-20"
+          },
+          {
+            "id": "v2",
+            "title": "دارس من المطالعة",
+            "subtitle": "تلخيص شامل للمادة",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "38:15",
+            "lastUpdated": "2024-02-05"
+          }
+        ]
+      }
+    },
+    "rhetoric": {
+      "id": "rhetoric",
+      "title": "بلاغة وتعبير",
+      "icon": "✍️",
+      "color": "#0891B2",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "الكتاب الرسمي - بلاغة وتعبير",
+            "subtitle": "المنهج الوزاري الكامل",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "14.2 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "تدريبات البلاغة - ورقة عمل ١",
+            "subtitle": "أسئلة التشبيه والاستعارة",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.3 MB",
+            "lastUpdated": "2024-02-12"
+          },
+          {
+            "id": "w2",
+            "title": "التعبير الكتابي - ورقة عمل ١",
+            "subtitle": "نماذج مقالات ورسائل",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.9 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "الفنون البلاغية - ورقة عمل ١",
+            "subtitle": "الجناس والطباق والسجع",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.6 MB",
+            "lastUpdated": "2024-03-05"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان بلاغة 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان بلاغة 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.7 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e3",
+            "title": "امتحان بلاغة 2022",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.6 MB",
+            "lastUpdated": "2022-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "شرح فنون البلاغة كاملاً",
+            "subtitle": "تشبيه واستعارة وكناية",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "52:10",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "التعبير والإنشاء",
+            "subtitle": "كيف تكتب مقالة احترافية",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "30:45",
+            "lastUpdated": "2024-02-08"
+          }
+        ]
+      }
+    },
+    "grammar": {
+      "id": "grammar",
+      "title": "النحو",
+      "icon": "📝",
+      "color": "#007EA7",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "الكتاب الرسمي - النحو",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "10.5 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل النحو ١",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.8 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل النحو ٢",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.6 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل النحو ٣",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.4 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان نحو 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.7 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان نحو 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.6 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "قواعد النحو - الجزء الأول",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "48:30",
+            "lastUpdated": "2024-01-20"
+          },
+          {
+            "id": "v2",
+            "title": "الإعراب التطبيقي",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "41:15",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "english": {
+      "id": "english",
+      "title": "اللغة الإنجليزية",
+      "icon": "🔤",
+      "color": "#2563EB",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "Sudanese English Textbook",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "15.8 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "Grammar Worksheets",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.4 MB",
+            "lastUpdated": "2024-02-15"
+          },
+          {
+            "id": "w2",
+            "title": "Reading Comprehension",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.9 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "Writing Skills Practice",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.7 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "English Exam 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.1 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "English Exam 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.9 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e3",
+            "title": "English Exam 2022",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2022-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "Grammar Mastery",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "55:20",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "Essay Writing Guide",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "40:10",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "islamic": {
+      "id": "islamic",
+      "title": "التربية الإسلامية",
+      "icon": "☪️",
+      "color": "#059669",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب التربية الإسلامية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "11.3 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل الفقه ١",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.5 MB",
+            "lastUpdated": "2024-02-12"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل العقيدة ١",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.3 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل السيرة النبوية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.4 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان التربية الإسلامية 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان التربية الإسلامية 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.7 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": true
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "شرح أحكام الفقه",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "43:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "العقيدة الإسلامية",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "35:20",
+            "lastUpdated": "2024-02-08"
+          }
+        ]
+      }
+    },
+    "physics": {
+      "id": "physics",
+      "title": "الفيزياء",
+      "icon": "⚛️",
+      "color": "#7C3AED",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب الفيزياء الرسمي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "18.7 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل الميكانيكا",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.6 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل الكهرباء والمغناطيس",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.3 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل الموجات والصوت",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.0 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان فيزياء 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.2 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان فيزياء 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.0 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e3",
+            "title": "امتحان فيزياء 2022",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.9 MB",
+            "lastUpdated": "2022-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "الميكانيكا النيوتنية",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "60:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "الكهربائية - شرح شامل",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "55:30",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "chemistry": {
+      "id": "chemistry",
+      "title": "الكيمياء",
+      "icon": "🧪",
+      "color": "#DC2626",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب الكيمياء الرسمي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "16.2 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل الكيمياء العضوية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.5 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل الكيمياء غير العضوية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.2 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل التفاعلات الكيميائية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.9 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان كيمياء 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.1 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان كيمياء 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.9 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e3",
+            "title": "امتحان كيمياء 2022",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2022-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "الكيمياء العضوية - مقدمة",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "58:45",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "موازنة المعادلات الكيميائية",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "42:20",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "biology": {
+      "id": "biology",
+      "title": "الأحياء",
+      "icon": "🧬",
+      "color": "#16A34A",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب الأحياء الرسمي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "20.1 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل الخلية وتركيبها",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.7 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل الوراثة والجينات",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.4 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل التمثيل الضوئي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.1 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان أحياء 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.3 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان أحياء 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.1 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e3",
+            "title": "امتحان أحياء 2022",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.0 MB",
+            "lastUpdated": "2022-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "بيولوجيا الخلية",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "52:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "علم الوراثة المندلي",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "47:30",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "math-science": {
+      "id": "math-science",
+      "title": "رياضيات متخصصة",
+      "icon": "📐",
+      "color": "#D97706",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب الرياضيات العلمي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "17.5 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل التفاضل والتكامل",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.8 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل الاحتمالات والإحصاء",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.5 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل المتتاليات والمتسلسلات",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.2 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان رياضيات علمي 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.4 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان رياضيات علمي 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.2 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "التكامل - الأساسيات",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "65:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "التفاضل التطبيقي",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "58:15",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "engineering": {
+      "id": "engineering",
+      "title": "الهندسة",
+      "icon": "🔧",
+      "color": "#0891B2",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب الهندسة الرسمي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "14.8 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل الهندسة الوصفية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.3 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل الرسم الهندسي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.0 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل المساحات والأحجام",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.8 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان هندسة 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.0 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان هندسة 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.9 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "الرسم الهندسي - الأساسيات",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "48:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "الإسقاطات الهندسية",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "42:45",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "computer": {
+      "id": "computer",
+      "title": "الحاسوب",
+      "icon": "💻",
+      "color": "#4F46E5",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب الحاسوب الرسمي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "13.6 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل البرمجة الأساسية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.1 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل قواعد البيانات",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.8 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل الشبكات",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.6 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان حاسوب 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.9 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان حاسوب 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "أساسيات البرمجة",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "50:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "قواعد البيانات SQL",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "44:30",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "math-arts": {
+      "id": "math-arts",
+      "title": "رياضيات أساسية",
+      "icon": "🔢",
+      "color": "#D97706",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب الرياضيات الأدبي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "13.2 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل الإحصاء",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.0 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل الجبر",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.8 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل الهندسة التحليلية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.6 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان رياضيات أدبي 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.1 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان رياضيات أدبي 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.9 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": false
+          },
+          {
+            "id": "e3",
+            "title": "امتحان رياضيات أدبي 2022",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2022-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "الإحصاء والاحتمالات",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "45:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "الجبر الأساسي",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "38:20",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "geography": {
+      "id": "geography",
+      "title": "الجغرافيا",
+      "icon": "🌍",
+      "color": "#0891B2",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب الجغرافيا الرسمي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "19.3 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل الجغرافيا الطبيعية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.4 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل الجغرافيا البشرية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.1 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل جغرافيا السودان",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.9 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان جغرافيا 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.0 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان جغرافيا 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.9 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e3",
+            "title": "امتحان جغرافيا 2022",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2022-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "جغرافيا السودان - شرح شامل",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "50:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "المناخ والمياه",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "43:30",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "history": {
+      "id": "history",
+      "title": "التاريخ",
+      "icon": "🏛️",
+      "color": "#92400E",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب التاريخ الرسمي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "16.7 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل التاريخ الإسلامي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.2 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل التاريخ الحديث",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.9 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل تاريخ السودان",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.7 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان تاريخ 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.9 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان تاريخ 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "التاريخ الإسلامي - ملخص",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "47:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "تاريخ السودان الحديث",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "41:15",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "french": {
+      "id": "french",
+      "title": "اللغة الفرنسية",
+      "icon": "🇫🇷",
+      "color": "#1D4ED8",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "Livre de Français Officiel",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "11.5 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "Grammaire - Feuille de travail",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.8 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "Compréhension de texte",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.6 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "Expression écrite",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.4 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان فرنسي 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان فرنسي 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.7 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "Grammaire française",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "44:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "Vocabulaire essentiel",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "36:20",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "arts-design": {
+      "id": "arts-design",
+      "title": "الفنون والتصميم",
+      "icon": "🎨",
+      "color": "#BE185D",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب الفنون والتصميم",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "22.1 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل التصميم الجرافيكي",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "3.1 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل الفنون التشكيلية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.8 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل تاريخ الفن",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.3 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان فنون وتصميم 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.2 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان فنون وتصميم 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.0 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": true
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "أساسيات التصميم الجرافيكي",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "46:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "تاريخ الفن الإسلامي",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "39:45",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    },
+    "islamic-studies": {
+      "id": "islamic-studies",
+      "title": "الدراسات الإسلامية",
+      "icon": "🕌",
+      "color": "#059669",
+      "resources": {
+        "books": [
+          {
+            "id": "b1",
+            "title": "كتاب الدراسات الإسلامية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "15.4 MB",
+            "lastUpdated": "2024-01-10"
+          }
+        ],
+        "worksheets": [
+          {
+            "id": "w1",
+            "title": "ورقة عمل الحضارة الإسلامية",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "2.0 MB",
+            "lastUpdated": "2024-02-10"
+          },
+          {
+            "id": "w2",
+            "title": "ورقة عمل الفقه المقارن",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.8 MB",
+            "lastUpdated": "2024-02-20"
+          },
+          {
+            "id": "w3",
+            "title": "ورقة عمل الأخلاق والسلوك",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "1.5 MB",
+            "lastUpdated": "2024-03-01"
+          }
+        ],
+        "exams": [
+          {
+            "id": "e1",
+            "title": "امتحان دراسات إسلامية 2024",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.9 MB",
+            "lastUpdated": "2024-06-01",
+            "hasAnswers": true
+          },
+          {
+            "id": "e2",
+            "title": "امتحان دراسات إسلامية 2023",
+            "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
+            "type": "pdf",
+            "size": "0.8 MB",
+            "lastUpdated": "2023-06-01",
+            "hasAnswers": false
+          }
+        ],
+        "videos": [
+          {
+            "id": "v1",
+            "title": "الحضارة الإسلامية - شرح شامل",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "49:00",
+            "lastUpdated": "2024-01-25"
+          },
+          {
+            "id": "v2",
+            "title": "الفقه الإسلامي المقارن",
+            "url": "dQw4w9WgXcQ",
+            "type": "youtube",
+            "duration": "42:15",
+            "lastUpdated": "2024-02-10"
+          }
+        ]
+      }
+    }
+  }
+}
