@@ -26,6 +26,8 @@ Visit `http://localhost:3000`
 
 ## 📁 Project Structure
 
+> **Note:** `SubjectCard` now includes a floating share button below the link, and cards/buttons feature smooth Tailwind micro‑interactions.
+
 ```
 plus249/
 ├── app/
@@ -88,17 +90,16 @@ plus249/
           "lastUpdated": "2024-01-15"
         }
       ],
-      "worksheets": [ ... ],
+      "worksheets": [],
       "exams": [
         {
           "id": "e1",
           "title": "امتحان 2024",
           "url": "GOOGLE_DRIVE_FILE_ID",
-          "type": "pdf",
-          "hasAnswers": true
+          "type": "pdf"
         }
       ],
-      "videos": [
+      "videos": []
         {
           "id": "v1",
           "title": "عنوان الفيديو",
@@ -129,17 +130,20 @@ plus249/
 ## 🔗 Google Drive URL Formats
 
 **Get File ID from Share Link:**
+
 ```
 https://drive.google.com/file/d/[FILE_ID]/view
                                   ↑ This is the ID
 ```
 
 **Download URL (auto-generated):**
+
 ```
 https://drive.google.com/uc?export=download&id=FILE_ID
 ```
 
 **Preview URL (auto-generated):**
+
 ```
 https://drive.google.com/file/d/FILE_ID/preview
 ```
@@ -148,35 +152,40 @@ https://drive.google.com/file/d/FILE_ID/preview
 
 ## ✨ Features
 
-| Feature | Implementation |
-|---------|---------------|
-| 🌙 Dark/Light Mode | `localStorage` + CSS variables + `class` strategy |
-| 🔍 Search | Fuse.js fuzzy search across all subject titles |
-| 📱 PWA / Offline | `next-pwa` with Service Worker + Cache-First strategy |
-| ⚡ SSG | `generateStaticParams()` pre-renders all 17 subject pages |
-| 🕐 Recently Viewed | `localStorage` array, last 6 subjects |
-| 🎬 Lite Video Embed | Click-to-load YouTube (saves bandwidth) |
-| ♿ Accessibility | ARIA labels, focus rings, semantic HTML |
-| 🌐 RTL | Full RTL with `html dir="rtl"` + Arabic fonts |
+| Feature               | Implementation                                            |
+| --------------------- | --------------------------------------------------------- |
+| 🌙 Dark/Light Mode    | `localStorage` + CSS variables + `class` strategy         |
+| 🔍 Search             | Fuse.js fuzzy search across all subject titles            |
+| 📱 PWA / Offline      | `next-pwa` with Service Worker + Cache-First strategy     |
+| ⚡ SSG                | `generateStaticParams()` pre-renders all 17 subject pages |
+| 🕐 Recently Viewed    | `localStorage` array, last 6 subjects                     |
+| 🎬 Lite Video Embed   | Click-to-load YouTube (saves bandwidth)                   |
+| 🎯 Micro‑interactions | Tailwind-only hover/active feedback on cards & buttons    |
+| 🔗 Share Button       | Native share API with clipboard fallback                  |
+| ♿ Accessibility      | ARIA labels, focus rings, semantic HTML                   |
+| 🌐 RTL                | Full RTL with `html dir="rtl"` + Arabic fonts             |
 
 ---
 
 ## 🎨 Customization
 
 ### Colors
+
 Edit CSS variables in `app/globals.css`:
+
 ```css
 :root {
-  --bg-primary: #ffffff;   /* Light mode background */
-  --brand: #007EA7;        /* Primary brand color */
+  --bg-primary: #ffffff; /* Light mode background */
+  --brand: #007ea7; /* Primary brand color */
 }
 .dark {
-  --bg-primary: #0a0f1e;   /* Dark mode background */
+  --bg-primary: #0a0f1e; /* Dark mode background */
   --brand: #14b8a6;
 }
 ```
 
 ### Fonts
+
 Currently using **Alexandria** + **Tajawal** (Google Fonts). Change in `app/layout.tsx`.
 
 ---
@@ -198,18 +207,20 @@ Currently using **Alexandria** + **Tajawal** (Google Fonts). Change in `app/layo
 ## 🚢 Deployment
 
 **Vercel (Recommended):**
+
 ```bash
 npm i -g vercel
 vercel --prod
 ```
 
 **Static Export (for CDN/Github Pages):**
+
 ```js
 // next.config.js
 const nextConfig = {
-  output: 'export',
+  output: "export",
   // ...
-}
+};
 ```
 
 ---
