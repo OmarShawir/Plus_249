@@ -23,7 +23,7 @@ export default function Footer() {
           منصة تعليمية مجانية 100% • بدون إعلانات • بدون تسجيل
         </p>
         <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
-          جميع الحقوق محفوظة © 2025 • إعداد فريق +249
+          جميع الحقوق محفوظة © 2025 • إعداد Omar Shawir
         </p>
       </div>
     </footer>

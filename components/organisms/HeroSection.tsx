@@ -37,10 +37,12 @@ export default function HeroSection() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-3 text-balance">
             كل مواد الشهادة السودانية
             <br />
+            <br />
             <span className="text-teal-200">في مكان واحد</span>
           </h1>
 
           <p className="text-teal-100 text-base sm:text-lg mb-8 max-w-xl mx-auto">
+            <br />
             كتب + أوراق عمل + امتحانات سابقة + فيديوهات تعليمية
           </p>
 
