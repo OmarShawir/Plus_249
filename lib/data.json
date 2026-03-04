@@ -39,14 +39,12 @@
           {
             "id": "b1",
             "title": "كتاب المطالعة وأدب",
-            "subtitle": "الكتاب الرسمي للمنهج السوداني",
             "url": "1rpk3QJiW9wNRVSsYqe45TLyZXqgNbCnC",
             "type": "pdf"
           },
           {
             "id": "b2",
             "title": "كتاب البلاغة والتعبير",
-            "subtitle": "المنهج الوزاري الكامل",
             "url": "1yDczMjx7yUbndk2QagwJqHyEkkTyoTjL",
             "type": "pdf"
           },
@@ -115,7 +113,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان التربية الإسلامية 2024",
+            "title": "امتحان التربية الإسلامية ",
+            "subtitle": "2024",
             "url": "1FFxgHbLPyYD1Wtm0SYDRMKlkLuI6zVzj",
             "type": "pdf"
           }
@@ -132,7 +131,7 @@
         "books": [
           {
             "id": "b1",
-            "title": "كتاب الفيزياء الرسمي",
+            "title": "كتاب الفيزياء ",
             "url": "1kyxnzLRJuYx9y2wkpA8vrX-zMJqB1-75",
             "type": "pdf"
           }
@@ -141,7 +140,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان فيزياء 2024",
+            "title": "امتحان فيزياء ",
+            "subtitle": "2024",
             "url": "1Cof0fbMQY0TpBN2t6pCRHn4ZV2Hxxk7v",
             "type": "pdf"
           }
@@ -158,7 +158,7 @@
         "books": [
           {
             "id": "b1",
-            "title": "كتاب الكيمياء الرسمي",
+            "title": "كتاب الكيمياء ",
             "url": "1NbXZwfuwv8nk-FjIhvJv3xT7xmDbxhE1",
             "type": "pdf"
           }
@@ -167,7 +167,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان كيمياء 2024",
+            "title": "امتحان كيمياء ",
+            "subtitle": "2024",
             "url": "1NJjl9LptF-KbBiWGAAhQ5cA6PWTFl81K",
             "type": "pdf"
           }
@@ -184,7 +185,7 @@
         "books": [
           {
             "id": "b1",
-            "title": "كتاب الأحياء الرسمي",
+            "title": "كتاب الأحياء ",
             "url": "12gthOLASzflycXws4tvh6jJ35radlRv6",
             "type": "pdf"
           }
@@ -193,7 +194,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان أحياء 2024",
+            "title": "امتحان أحياء ",
+            "subtitle": "2024",
             "url": "19mndUZV5Wv3jVTz9haCHvswpUdslRUkU",
             "type": "pdf"
           }
@@ -210,13 +212,13 @@
         "books": [
           {
             "id": "b1",
-            "title": "كتاب الرياضيات العلمي",
+            "title": "كتاب الرياضيات المتخصصة - الكتاب الأول",
             "url": "1j1Wd9K5z52K6xTfG4X6r9aWccdtes7Ts",
             "type": "pdf"
           },
           {
             "id": "b2",
-            "title": "كتاب الرياضيات العلمي - المجلد الثاني",
+            "title": "كتاب الرياضيات المتخصصة - الكتاب الثاني",
             "url": "17Ow8voHqLk--ht1_EQ8LixqvporFTsm2",
             "type": "pdf"
           }
@@ -225,7 +227,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان رياضيات علمي 2024",
+            "title": "امتحان الرياضيات المتخصصة ",
+            "subtitle": "2024",
             "url": "1pt180Mfvd4Kjkwevai4xA2MNZNlhvLz1",
             "type": "pdf"
           }
@@ -235,14 +238,14 @@
     },
     "engineering": {
       "id": "engineering",
-      "title": "الهندسة",
+      "title": "الهندسية",
       "icon": "🔧",
       "color": "#0891B2",
       "resources": {
         "books": [
           {
             "id": "b1",
-            "title": "كتاب الهندسة الرسمي",
+            "title": "كتاب الهندسية ",
             "url": "1gp0k0uMmsiSUWxSJkgpsY-VaMtvQFrE5",
             "type": "pdf"
           }
@@ -251,7 +254,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان هندسة 2024",
+            "title": "امتحان الهندسية ",
+            "subtitle": "2024",
             "url": "1K559BvjjMCTkUpwciCmiNqpcje5rjayY",
             "type": "pdf"
           }
@@ -268,7 +272,7 @@
         "books": [
           {
             "id": "b1",
-            "title": "كتاب الحاسوب الرسمي",
+            "title": "كتاب الحاسوب ",
             "url": "1jWAZDVTRve-UsVzvepnOZyU1VAE2y1VV",
             "type": "pdf"
           }
@@ -277,7 +281,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان حاسوب 2024",
+            "title": "امتحان الحاسوب ",
+            "subtitle": "2024",
             "url": "1kl1XE5g4tHqbcjZq8EzZ6K95mZFQkbGo",
             "type": "pdf"
           }
@@ -294,7 +299,7 @@
         "books": [
           {
             "id": "b1",
-            "title": "كتاب الرياضيات الأدبي",
+            "title": "كتاب الرياضيات الاساسية",
             "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
             "type": "pdf"
           }
@@ -303,7 +308,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان رياضيات أدبي 2024",
+            "title": "امتحان الرياضيات الاساسية ",
+            "subtitle": "2024",
             "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
             "type": "pdf"
           }
@@ -320,7 +326,7 @@
         "books": [
           {
             "id": "b1",
-            "title": "كتاب الجغرافيا الرسمي",
+            "title": "كتاب الجغرافيا ",
             "url": "1jwkCKx7Nk3OJBQTplS40cPU7k3dF6XSS",
             "type": "pdf"
           }
@@ -329,7 +335,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان جغرافيا 2024",
+            "title": "امتحان جغرافيا ",
+            "subtitle": "2024",
             "url": "1fG-zaBYJkPl1p6-nD-7JtERinE5oJ7zN",
             "type": "pdf"
           }
@@ -346,7 +353,7 @@
         "books": [
           {
             "id": "b1",
-            "title": "كتاب التاريخ الرسمي",
+            "title": "كتاب التاريخ ",
             "url": "1ns5qxVo-GaA7G8m7HLsz3iHBrTTbw4OL",
             "type": "pdf"
           }
@@ -355,7 +362,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان تاريخ 2024",
+            "title": "امتحان تاريخ ",
+            "subtitle": "2024",
             "url": "1aEtmuRIllUoxLScHH7-XI7gII8dMSO29",
             "type": "pdf"
           }
@@ -372,7 +380,7 @@
         "books": [
           {
             "id": "b1",
-            "title": "Livre de Français Officiel",
+            "title": "كتاب اللغة الفرنسية",
             "url": "17NXW4-vFyawT0KY1yNapFY4IN9HLZnkN",
             "type": "pdf"
           }
@@ -381,7 +389,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان فرنسي 2024",
+            "title": "امتحان فرنسي ",
+            "subtitle": "2024",
             "url": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs",
             "type": "pdf"
           }
@@ -407,7 +416,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان فنون وتصميم 2024",
+            "title": "امتحان فنون وتصميم ",
+            "subtitle": "2024",
             "url": "1TZ9CresNxnbb4MJvIgdI7cqgo9OlNiyQ",
             "type": "pdf"
           }
@@ -433,7 +443,8 @@
         "exams": [
           {
             "id": "e1",
-            "title": "امتحان دراسات إسلامية 2024",
+            "title": "امتحان دراسات إسلامية ",
+            "subtitle": "2024",
             "url": "1fokH0VXn7yoThtWFjxNWISKZU5u17W5Y",
             "type": "pdf"
           }
