@@ -11,7 +11,6 @@ type Resource = {
   subtitle?: string;
   url: string;
   type: string;
-  size?: string;
   duration?: string;
   lastUpdated?: string;
   // hasAnswers flag removed, no longer used
@@ -180,7 +179,6 @@ function ResourceItem({
         <DownloadButton
           url={resource.url}
           title={resource.title}
-          size={resource.size}
           color={color}
         />
       </div>

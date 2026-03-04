@@ -6,14 +6,12 @@ import { Download, Loader2, CheckCircle, ExternalLink } from "lucide-react";
 type Props = {
   url: string;
   title: string;
-  size?: string;
   color?: string;
 };
 
 export default function DownloadButton({
   url,
   title,
-  size,
   color = "#007EA7",
 }: Props) {
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");

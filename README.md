@@ -86,7 +86,6 @@ plus249/
           "subtitle": "وصف اختياري",
           "url": "GOOGLE_DRIVE_FILE_ID",
           "type": "pdf",
-          "size": "12.5 MB",
           "lastUpdated": "2024-01-15"
         }
       ],
