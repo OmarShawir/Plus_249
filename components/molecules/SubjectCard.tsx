@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BookOpen, FileText, Clock, Video, ChevronLeft } from "lucide-react";
+import { getSubjectIcon } from "@/lib/subjectIcons";
 
 type Subject = {
   id: string;
@@ -23,6 +24,7 @@ export default function SubjectCard({
 }) {
   const { books, worksheets, exams, videos } = subject.resources;
   const staggerClass = `stagger-${Math.min(index + 1, 6)}`;
+  const SubjectIcon = getSubjectIcon(subject.icon);
 
   return (
     <Link href={`/${subject.id}`}>
@@ -38,10 +40,10 @@ export default function SubjectCard({
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
             <div
-              className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
-              style={{ backgroundColor: "#007EA720" }}
+              className="w-12 h-12 rounded-xl flex items-center justify-center"
+              style={{ backgroundColor: `${subject.color}20` }}
             >
-              {subject.icon}
+              <SubjectIcon size={24} color={subject.color} />
             </div>
             <h3
               className="font-bold text-base"

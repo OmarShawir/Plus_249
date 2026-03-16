@@ -1,69 +1,100 @@
-'use client'
+"use client";
 
-import { useState, useEffect, useRef } from 'react'
-import Image from 'next/image'
-import { Search, Sun, Moon, X } from 'lucide-react'
-import { useTheme } from '@/components/atoms/ThemeProvider'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import Fuse from 'fuse.js'
-import data from '@/lib/data.json'
+import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import { Search, Sun, Moon, X, BookOpen, Clock } from "lucide-react";
+import { useTheme } from "@/components/atoms/ThemeProvider";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import Fuse from "fuse.js";
+import data from "@/lib/data.json";
+import { getSubjectIcon } from "@/lib/subjectIcons";
 
 type SearchResult = {
-  id: string
-  title: string
-  category: string
-  icon: string
-}
+  id: string;
+  title: string;
+  type: "subject" | "book" | "exam";
+  subjectId: string;
+  subjectTitle: string;
+  subjectIcon: string;
+  tab: string;
+};
 
-const allSubjects: SearchResult[] = Object.values(data.subjects).map((s) => ({
-  id: s.id,
-  title: s.title,
-  category: '',
-  icon: s.icon,
-}))
+const allItems: SearchResult[] = [
+  ...Object.values(data.subjects).map((s) => ({
+    id: `subject-${s.id}`,
+    title: s.title,
+    type: "subject" as const,
+    subjectId: s.id,
+    subjectTitle: s.title,
+    subjectIcon: s.icon,
+    tab: "books",
+  })),
+  ...Object.values(data.subjects).flatMap((s) =>
+    s.resources.books.map((b) => ({
+      id: `book-${s.id}-${b.id}`,
+      title: b.title,
+      type: "book" as const,
+      subjectId: s.id,
+      subjectTitle: s.title,
+      subjectIcon: s.icon,
+      tab: "books",
+    })),
+  ),
+  ...Object.values(data.subjects).flatMap((s) =>
+    s.resources.exams.map((e) => ({
+      id: `exam-${s.id}-${e.id}`,
+      title: e.title,
+      type: "exam" as const,
+      subjectId: s.id,
+      subjectTitle: s.title,
+      subjectIcon: s.icon,
+      tab: "exams",
+    })),
+  ),
+];
 
-const fuse = new Fuse(allSubjects, {
-  keys: ['title'],
+const fuse = new Fuse(allItems, {
+  keys: ["title", "subjectTitle"],
   threshold: 0.4,
-})
+});
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme()
-  const [searchQuery, setSearchQuery] = useState('')
-  const [searchResults, setSearchResults] = useState<SearchResult[]>([])
-  const [isSearchOpen, setIsSearchOpen] = useState(false)
-  const searchRef = useRef<HTMLDivElement>(null)
-  const router = useRouter()
+  const { theme, toggleTheme } = useTheme();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     if (searchQuery.trim()) {
-      const results = fuse.search(searchQuery).map((r) => r.item)
-      setSearchResults(results)
+      const results = fuse.search(searchQuery).map((r) => r.item);
+      setSearchResults(results);
     } else {
-      setSearchResults([])
+      setSearchResults([]);
     }
-  }, [searchQuery])
+  }, [searchQuery]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
-        setIsSearchOpen(false)
-        setSearchQuery('')
+        setIsSearchOpen(false);
+        setSearchQuery("");
       }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <nav
       className="fixed top-0 left-0 right-0 z-50 border-b"
       style={{
-        backgroundColor: 'var(--bg-card)',
-        borderColor: 'var(--border)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
+        backgroundColor: "var(--bg-card)",
+        borderColor: "var(--border)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
       }}
     >
       <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
@@ -77,7 +108,10 @@ export default function Navbar() {
             className="rounded-lg"
             priority
           />
-          <span className="font-bold text-base hidden sm:block" style={{ color: 'var(--text-primary)' }}>
+          <span
+            className="font-bold text-base hidden sm:block"
+            style={{ color: "var(--text-primary)" }}
+          >
             +249
           </span>
         </Link>
@@ -95,21 +129,21 @@ export default function Navbar() {
               value={searchQuery}
               onFocus={() => setIsSearchOpen(true)}
               onChange={(e) => {
-                setSearchQuery(e.target.value)
-                setIsSearchOpen(true)
+                setSearchQuery(e.target.value);
+                setIsSearchOpen(true);
               }}
               className="w-full pr-10 pl-4 py-2 text-sm rounded-xl border focus:outline-none focus:ring-2 focus:ring-brand-500"
               style={{
-                backgroundColor: 'var(--bg-secondary)',
-                borderColor: 'var(--border)',
-                color: 'var(--text-primary)',
+                backgroundColor: "var(--bg-secondary)",
+                borderColor: "var(--border)",
+                color: "var(--text-primary)",
               }}
             />
             {searchQuery && (
               <button
                 onClick={() => {
-                  setSearchQuery('')
-                  setIsSearchOpen(false)
+                  setSearchQuery("");
+                  setIsSearchOpen(false);
                 }}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
               >
@@ -123,25 +157,54 @@ export default function Navbar() {
             <div
               className="absolute top-full mt-1 right-0 left-0 rounded-xl shadow-xl border overflow-hidden z-50 animate-fade-in"
               style={{
-                backgroundColor: 'var(--bg-card)',
-                borderColor: 'var(--border)',
+                backgroundColor: "var(--bg-card)",
+                borderColor: "var(--border)",
               }}
             >
-              {searchResults.map((result) => (
-                <button
-                  key={result.id}
-                  onClick={() => {
-                    router.push(`/${result.id}`)
-                    setIsSearchOpen(false)
-                    setSearchQuery('')
-                  }}
-                  className="w-full flex items-center gap-3 px-4 py-3 text-sm hover:bg-brand-50 dark:hover:bg-brand-950 transition-colors text-right"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  <span className="text-lg">{result.icon}</span>
-                  <span className="font-medium">{result.title}</span>
-                </button>
-              ))}
+              {searchResults.map((result) => {
+                const SubjectIcon = getSubjectIcon(result.subjectIcon);
+                const TypeIcon =
+                  result.type === "exam"
+                    ? Clock
+                    : result.type === "book"
+                      ? BookOpen
+                      : null;
+                return (
+                  <button
+                    key={result.id}
+                    onClick={() => {
+                      const url =
+                        result.type === "subject"
+                          ? `/${result.subjectId}`
+                          : `/${result.subjectId}?tab=${result.tab}`;
+                      router.push(url);
+                      setIsSearchOpen(false);
+                      setSearchQuery("");
+                    }}
+                    className="w-full flex items-center gap-3 px-4 py-3 text-sm hover:bg-brand-50 dark:hover:bg-brand-950 transition-colors text-right"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    <SubjectIcon
+                      size={18}
+                      color="#007EA7"
+                      className="shrink-0"
+                    />
+                    <div className="flex-1 min-w-0 text-right">
+                      <div className="font-medium truncate">{result.title}</div>
+                      {result.type !== "subject" && (
+                        <div
+                          className="text-xs flex items-center gap-1 mt-0.5"
+                          style={{ color: "var(--text-muted)" }}
+                        >
+                          {TypeIcon && <TypeIcon size={10} />}
+                          {result.type === "book" ? "كتاب" : "امتحان"} •{" "}
+                          {result.subjectTitle}
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
@@ -152,13 +215,13 @@ export default function Navbar() {
           className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors shrink-0"
           aria-label="تبديل الوضع"
         >
-          {theme === 'light' ? (
-            <Moon size={18} style={{ color: 'var(--text-secondary)' }} />
+          {theme === "light" ? (
+            <Moon size={18} style={{ color: "var(--text-secondary)" }} />
           ) : (
-            <Sun size={18} style={{ color: 'var(--text-secondary)' }} />
+            <Sun size={18} style={{ color: "var(--text-secondary)" }} />
           )}
         </button>
       </div>
     </nav>
-  )
+  );
 }

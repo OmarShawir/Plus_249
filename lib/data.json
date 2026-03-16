@@ -1,7 +1,7 @@
 {
   "stats": {
     "videos": 0,
-    "exams": 17,
+    "exams": 15,
     "worksheets": 0,
     "subjects": 15
   },
@@ -32,7 +32,7 @@
     "arabic": {
       "id": "arabic",
       "title": "اللغة العربية",
-      "icon": "📝",
+      "icon": "BookText",
       "color": "#007EA7",
       "resources": {
         "books": [
@@ -71,7 +71,7 @@
     "english": {
       "id": "english",
       "title": "اللغة الإنجليزية",
-      "icon": "🔤",
+      "icon": "Languages",
       "color": "#2563EB",
       "resources": {
         "books": [
@@ -98,7 +98,7 @@
     "islamic": {
       "id": "islamic",
       "title": "التربية الإسلامية",
-      "icon": "☪️",
+      "icon": "Moon",
       "color": "#059669",
       "resources": {
         "books": [
@@ -125,7 +125,7 @@
     "physics": {
       "id": "physics",
       "title": "الفيزياء",
-      "icon": "⚛️",
+      "icon": "Atom",
       "color": "#7C3AED",
       "resources": {
         "books": [
@@ -152,7 +152,7 @@
     "chemistry": {
       "id": "chemistry",
       "title": "الكيمياء",
-      "icon": "🧪",
+      "icon": "FlaskConical",
       "color": "#DC2626",
       "resources": {
         "books": [
@@ -179,7 +179,7 @@
     "biology": {
       "id": "biology",
       "title": "الأحياء",
-      "icon": "🧬",
+      "icon": "Dna",
       "color": "#16A34A",
       "resources": {
         "books": [
@@ -206,7 +206,7 @@
     "math-science": {
       "id": "math-science",
       "title": "رياضيات متخصصة",
-      "icon": "📐",
+      "icon": "Sigma",
       "color": "#D97706",
       "resources": {
         "books": [
@@ -239,7 +239,7 @@
     "engineering": {
       "id": "engineering",
       "title": "الهندسية",
-      "icon": "🔧",
+      "icon": "Wrench",
       "color": "#0891B2",
       "resources": {
         "books": [
@@ -266,7 +266,7 @@
     "computer": {
       "id": "computer",
       "title": "الحاسوب",
-      "icon": "💻",
+      "icon": "Monitor",
       "color": "#4F46E5",
       "resources": {
         "books": [
@@ -293,7 +293,7 @@
     "math-arts": {
       "id": "math-arts",
       "title": "رياضيات أساسية",
-      "icon": "🔢",
+      "icon": "Calculator",
       "color": "#D97706",
       "resources": {
         "books": [
@@ -320,7 +320,7 @@
     "geography": {
       "id": "geography",
       "title": "الجغرافيا",
-      "icon": "🌍",
+      "icon": "Globe",
       "color": "#0891B2",
       "resources": {
         "books": [
@@ -347,7 +347,7 @@
     "history": {
       "id": "history",
       "title": "التاريخ",
-      "icon": "🏛️",
+      "icon": "Landmark",
       "color": "#92400E",
       "resources": {
         "books": [
@@ -374,7 +374,7 @@
     "french": {
       "id": "french",
       "title": "اللغة الفرنسية",
-      "icon": "🇫🇷",
+      "icon": "MessageSquare",
       "color": "#1D4ED8",
       "resources": {
         "books": [
@@ -401,7 +401,7 @@
     "arts-design": {
       "id": "arts-design",
       "title": "الفنون والتصميم",
-      "icon": "🎨",
+      "icon": "Palette",
       "color": "#BE185D",
       "resources": {
         "books": [
@@ -428,7 +428,7 @@
     "islamic-studies": {
       "id": "islamic-studies",
       "title": "الدراسات الإسلامية",
-      "icon": "🕌",
+      "icon": "Star",
       "color": "#059669",
       "resources": {
         "books": [

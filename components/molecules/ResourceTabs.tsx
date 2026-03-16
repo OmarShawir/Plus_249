@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { BookOpen, FileText, Clock, Video } from "lucide-react";
 import DownloadButton, { ViewButton } from "@/components/atoms/DownloadButton";
 import VideoCard from "@/components/atoms/VideoCard";
@@ -39,7 +40,17 @@ export default function ResourceTabs({
 }: {
   resources: ResourcesData;
 }) {
-  const [activeTab, setActiveTab] = useState<TabId>("books");
+  const searchParams = useSearchParams();
+  const tabParam = searchParams.get("tab") as TabId | null;
+  const [activeTab, setActiveTab] = useState<TabId>(
+    tabParam && TABS.some((t) => t.id === tabParam) ? tabParam : "books",
+  );
+
+  useEffect(() => {
+    if (tabParam && TABS.some((t) => t.id === tabParam)) {
+      setActiveTab(tabParam);
+    }
+  }, [tabParam]);
 
   const current = resources[activeTab];
   const activeTabData = TABS.find((t) => t.id === activeTab)!;
