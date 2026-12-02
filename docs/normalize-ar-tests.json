@@ -1,0 +1,82 @@
+[
+  {
+    "name": "remove_tashkeel_diacritics",
+    "input": "الثَّوْرَةُ المَهْدِيَّةُ فِي السُّودَانِ",
+    "expected": "الثورة المهدية في السودان"
+  },
+  {
+    "name": "remove_superscript_alef_and_tanween",
+    "input": "عَمَلاً صَالِحاً ذٰلِكَ",
+    "expected": "عملا صالحا ذلك"
+  },
+  {
+    "name": "remove_tatweel",
+    "input": "التــــاريــــخ الســــوداني",
+    "expected": "التاريخ السوداني"
+  },
+  {
+    "name": "normalize_all_alef_forms",
+    "input": "أحمد إبراهيم آمنة ٱلله",
+    "expected": "احمد ابراهيم امنة الله"
+  },
+  {
+    "name": "normalize_alef_maqsura_to_ya",
+    "input": "على إلَى مُصطَفى الهدى",
+    "expected": "علي الي مصطفي الهدي"
+  },
+  {
+    "name": "preserve_taa_marbuta",
+    "input": "المعركة والحياة والمدرسة",
+    "expected": "المعركة والحياة والمدرسة"
+  },
+  {
+    "name": "preserve_taa_marbuta_vs_haa_distinction",
+    "input": "مدرسة ومدرسه سنة وسنه",
+    "expected": "مدرسة ومدرسه سنة وسنه"
+  },
+  {
+    "name": "arabic_indic_digits_to_ascii",
+    "input": "١٨٨٣م و ٢٧ سبتمبر ١٨٨٥",
+    "expected": "1883م و 27 سبتمبر 1885"
+  },
+  {
+    "name": "persian_digits_to_ascii",
+    "input": "صفحة ۱۲۳ من الكتاب ۰۹",
+    "expected": "صفحة 123 من الكتاب 09"
+  },
+  {
+    "name": "mixed_arabic_and_chemical_formula",
+    "input": "تفاعل حمض الكبريتيك H2SO4 مع NaOH",
+    "expected": "تفاعل حمض الكبريتيك h2so4 مع naoh"
+  },
+  {
+    "name": "unicode_nfkc_compatibility_forms",
+    "input": "٢H₂O + O₂ → ٢H₂O₂ و ٣² = ٩",
+    "expected": "2h2o + o2 → 2h2o2 و 32 = 9"
+  },
+  {
+    "name": "keep_math_and_chemistry_operators",
+    "input": "2H2 + O2 = 2H2O ± 0.5 ≤ 10 × 2 ÷ 4 ≠ 0",
+    "expected": "2h2 + o2 = 2h2o ± 0.5 ≤ 10 × 2 ÷ 4 ≠ 0"
+  },
+  {
+    "name": "collapse_whitespace_and_trim",
+    "input": "  ما   هو \n\t الرابط   التساهمي؟   ",
+    "expected": "ما هو الرابط التساهمي؟"
+  },
+  {
+    "name": "arabic_presentation_forms_via_nfkc",
+    "input": "ﺍﻟﺴﻼﻡ ﻋﻠﻴكم",
+    "expected": "السلام عليكم"
+  },
+  {
+    "name": "combined_tashkeel_tatweel_alef_digits_latin",
+    "input": "  أَثَارُ حَمْلَةِ هِكْسْ عَامَ ١٨٨٣م (Phase 0 / CO₂)  ",
+    "expected": "اثار حملة هكس عام 1883م (phase 0 / co2)"
+  },
+  {
+    "name": "empty_and_whitespace_only",
+    "input": "   \t\n  ",
+    "expected": ""
+  }
+]
