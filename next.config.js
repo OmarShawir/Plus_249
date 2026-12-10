@@ -6,6 +6,16 @@ const withPWA = require('next-pwa')({
   disable: process.env.NODE_ENV === 'development',
   runtimeCaching: [
     {
+      // Murshid API answers must never be served from the service worker cache.
+      urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
+      handler: 'NetworkOnly',
+      method: 'POST',
+    },
+    {
+      urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
+      handler: 'NetworkOnly',
+    },
+    {
       urlPattern: /^https:\/\/drive\.google\.com\/.*/i,
       handler: 'CacheFirst',
       options: {
