@@ -16,6 +16,7 @@ from murshid_ingest.books import load_books, resolve_local_pdf
 from murshid_ingest.chunk import (
     ApprovedLesson,
     ApprovedStructure,
+    ApprovedUnit,
     _matches_lesson_start,
     chunk_pages_with_structure,
 )
@@ -142,6 +143,47 @@ class CleanStructureChunkReportTests(unittest.TestCase):
         self.assertTrue(_matches_lesson_start("الدرس الثاني :", lesson2))
         self.assertFalse(_matches_lesson_start("الدرس الثاني عشر :", lesson2))
 
+    def test_unit_intro_pages_become_non_retrievable_front_matter(self) -> None:
+        unit2 = "الوحدة الثانية: الحكم الثنائي"
+        structure = _structure(
+            [
+                ApprovedLesson("الوحدة الأولى", 11, "نظام الحكم", 49, 57),
+                ApprovedLesson(unit2, 1, "اتفاقية الحكم الثنائي", 58, 66),
+            ],
+            units=(ApprovedUnit("الوحدة الأولى", 9), ApprovedUnit(unit2, 64)),
+        )
+        pages = [
+            _page(63, "55", " ".join(["نص الدرس الحادي عشر عن الإدارة."] * 20)),
+            _page(65, "57", "يتوقع من الطالب بعد نهاية هذه الوحدة أن:\n\n١. يعرف فترة الحكم الثنائي."),
+            _page(66, "58", " ".join(["وُقعت اتفاقية الحكم الثنائي عام ١٨٩٩م."] * 20)),
+        ]
+        chunks = chunk_pages_with_structure(pages, structure, target_min_words=50, target_max_words=200)
+        intro = [c for c in chunks if c.pdf_page_start == 65]
+        self.assertEqual(len(intro), 1)
+        self.assertEqual(intro[0].kind, "front_matter")
+        self.assertFalse(intro[0].retrievable)
+        self.assertEqual(intro[0].unit, unit2)
+        lesson11 = [c for c in chunks if c.lesson_number == 11]
+        self.assertTrue(all("يتوقع" not in c.content for c in lesson11))
+
+    def test_digit_lesson_heading_matches(self) -> None:
+        lesson11 = ApprovedLesson(None, 11, "ثورة عرب فلسطين", 235, 243)
+        self.assertTrue(_matches_lesson_start("الدرس (11)", lesson11))
+        self.assertTrue(_matches_lesson_start("الدرس ١١ :", lesson11))
+
+    def test_exercise_table_stays_in_exercise_chunk(self) -> None:
+        structure = _structure([ApprovedLesson(None, 10, "سياسة دولة المهدية الخارجية", 44, 52)])
+        table = "| الإجابة | القائمة |\n| --- | --- |\n" + "\n".join(f"| | بند رقم {i} في الجدول |" for i in range(12))
+        text = (
+            " ".join(["قامت السياسة الخارجية على مبادئ واضحة."] * 20)
+            + "\n\nأسئلة :\n\n١. ما المبادئ التي قامت عليها السياسة الخارجية ؟\n\n"
+            + table
+        )
+        chunks = chunk_pages_with_structure([_page(55, "47", text)], structure, target_min_words=50)
+        table_chunks = [c for c in chunks if "القائمة" in c.content]
+        self.assertTrue(table_chunks)
+        self.assertTrue(all(c.kind == "exercise" and not c.retrievable for c in table_chunks))
+
     def test_suspicious_detection_flags_unclear_and_short(self) -> None:
         structure = _structure([ApprovedLesson(None, 1, "درس تجريبي", 23, 31)])
         pages = [_page(31, "23", "نص قصير [غير واضح] جداً.")]
@@ -178,7 +220,7 @@ def _page(pdf_page: int, printed_page: str, text: str) -> CleanedPage:
     )
 
 
-def _structure(lessons: list[ApprovedLesson]) -> ApprovedStructure:
+def _structure(lessons: list[ApprovedLesson], units: tuple = ()) -> ApprovedStructure:
     return ApprovedStructure(
         subject_id="history",
         book_slug="history-b1",
@@ -187,6 +229,7 @@ def _structure(lessons: list[ApprovedLesson]) -> ApprovedStructure:
         first_lesson_pdf_page=min(l.pdf_start for l in lessons),
         appendix_pdf_start=None,
         lessons=sorted(lessons, key=lambda l: l.pdf_start),
+        units=units,
     )
 
 

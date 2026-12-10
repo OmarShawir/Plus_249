@@ -28,7 +28,7 @@ ChunkKind = Literal[
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.؟!؛])\s+")
 _MARKDOWN_H2_RE = re.compile(r"^#{2,3}\s+(.+?)\s*$")
 _LESSON_HEADING_RE = re.compile(
-    r"^(?:الدرس)\s+(?:الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي\s+عشر|الثاني\s+عشر|الثالث\s+عشر|الرابع\s+عشر|الخامس\s+عشر|السادس\s+عشر|السابع\s+عشر|الثامن\s+عشر|التاسع\s+عشر|العشرون|[0-9\u0660-\u0669]+)\b.*$"
+    r"^(?:الدرس)\s+(?:الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي\s+عشر|الثاني\s+عشر|الثالث\s+عشر|الرابع\s+عشر|الخامس\s+عشر|السادس\s+عشر|السابع\s+عشر|الثامن\s+عشر|التاسع\s+عشر|العشرون|\(?\s*[0-9\u0660-\u0669]+\s*\)?)(?:\s|:|$).*$"
 )
 _UNIT_HEADING_RE = re.compile(
     r"^(?:الوحدة|الباب|الفصل|المحور)\s+(?:الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|الأول|الثاني|الثالث|الرابع|الخامس|السادس|[0-9\u0660-\u0669]+)\b.*$"
@@ -77,6 +77,12 @@ class ApprovedLesson:
 
 
 @dataclass(frozen=True)
+class ApprovedUnit:
+    title: str
+    pdf_start: int
+
+
+@dataclass(frozen=True)
 class ApprovedStructure:
     subject_id: str
     book_slug: str
@@ -85,6 +91,21 @@ class ApprovedStructure:
     first_lesson_pdf_page: int
     appendix_pdf_start: int | None
     lessons: list[ApprovedLesson]
+    units: tuple[ApprovedUnit, ...] = ()
+
+    def unit_intro_for_page(self, pdf_page: int) -> ApprovedUnit | None:
+        """Return the unit whose intro pages (cover, objectives, تمهيد) contain `pdf_page`.
+
+        A unit intro runs from the unit's first page up to the page before its first lesson.
+        """
+        for unit in self.units:
+            first_lesson = min(
+                (l.pdf_start for l in self.lessons if l.unit == unit.title and l.pdf_start >= unit.pdf_start),
+                default=None,
+            )
+            if first_lesson is not None and unit.pdf_start <= pdf_page < first_lesson:
+                return unit
+        return None
 
 
 @dataclass
@@ -184,6 +205,17 @@ def load_approved_structure(book: BookSpec, structure_path: Path | None = None) 
     appendix_pdf = payload.get("appendix_pdf_start")
     appendix_pdf_start = int(appendix_pdf) if appendix_pdf is not None else None
 
+    units = tuple(
+        sorted(
+            (
+                ApprovedUnit(title=str(u["title"]).strip(), pdf_start=int(u["pdf_start"]))
+                for u in (payload.get("units") or [])
+                if u.get("pdf_start") is not None
+            ),
+            key=lambda u: u.pdf_start,
+        )
+    )
+
     return ApprovedStructure(
         subject_id=str(payload.get("subject_id") or book.subject_id),
         book_slug=str(payload.get("book_slug") or book.slug),
@@ -192,6 +224,7 @@ def load_approved_structure(book: BookSpec, structure_path: Path | None = None) 
         first_lesson_pdf_page=first_lesson_pdf_page,
         appendix_pdf_start=appendix_pdf_start,
         lessons=lessons,
+        units=units,
     )
 
 
@@ -287,7 +320,7 @@ def _matches_lesson_start(para: str, lesson: ApprovedLesson) -> bool:
     ord_name = _ORDINAL_NAMES.get(lesson.lesson_number)
     if ord_name and re.match(rf"^الدرس\s+{re.escape(normalize_arabic(ord_name))}\b(?!\s*عشر)", norm):
         return True
-    if re.match(rf"^الدرس\s+{lesson.lesson_number}\b", norm):
+    if re.match(rf"^الدرس\s+\(?\s*{lesson.lesson_number}\s*\)?(?:\s|:|$)", norm):
         return True
     title_norm = normalize_arabic(re.sub(r"\(?\s*(?:18|19|20)[0-9]{2}.*$", "", lesson.title).strip())
     words = [w for w in title_norm.split() if len(w) >= 3]
@@ -299,8 +332,8 @@ def _matches_lesson_start(para: str, lesson: ApprovedLesson) -> bool:
 def _assign_paragraphs_to_buckets(
     pages: list[CleanedPage],
     structure: ApprovedStructure,
-) -> tuple[list[_ParaUnit], dict[int, list[_ParaUnit]], list[_ParaUnit]]:
-    """Route every paragraph into front_matter, lesson_number -> paras, or appendix.
+) -> tuple[list[_ParaUnit], dict[int, list[_ParaUnit]], list[_ParaUnit], dict[str, list[_ParaUnit]]]:
+    """Route every paragraph into front matter, a lesson bucket, the appendix, or a unit intro.
 
     Lesson boundaries are hard walls. Buckets are keyed by the lesson's position in
     `structure.lessons` (sorted by pdf_start), because lesson numbers restart in every unit.
@@ -308,6 +341,7 @@ def _assign_paragraphs_to_buckets(
     front_paras: list[_ParaUnit] = []
     lesson_paras: dict[int, list[_ParaUnit]] = {i: [] for i in range(len(structure.lessons))}
     appendix_paras: list[_ParaUnit] = []
+    unit_intro_paras: dict[str, list[_ParaUnit]] = {u.title: [] for u in structure.units}
 
     lessons = structure.lessons
 
@@ -342,6 +376,12 @@ def _assign_paragraphs_to_buckets(
                 appendix_paras.append(_ParaUnit(page.pdf_page, page.printed_page, p))
             continue
 
+        intro_unit = structure.unit_intro_for_page(page.pdf_page)
+        if intro_unit is not None:
+            for p in paras:
+                unit_intro_paras[intro_unit.title].append(_ParaUnit(page.pdf_page, page.printed_page, p))
+            continue
+
         if page.pdf_page < structure.first_lesson_pdf_page:
             for p in paras:
                 front_paras.append(_ParaUnit(page.pdf_page, page.printed_page, p))
@@ -372,7 +412,7 @@ def _assign_paragraphs_to_buckets(
                 target_pos = current_pos - 1
             lesson_paras[target_pos].append(_ParaUnit(page.pdf_page, page.printed_page, p))
 
-    return front_paras, lesson_paras, appendix_paras
+    return front_paras, lesson_paras, appendix_paras, unit_intro_paras
 
 
 def _build_lesson_sections(lesson: ApprovedLesson, paras: list[_ParaUnit]) -> list[_SectionPiece]:
@@ -444,7 +484,12 @@ def _build_lesson_sections(lesson: ApprovedLesson, paras: list[_ParaUnit]) -> li
             continue
 
         if in_exercise:
-            is_exercise_item = bool(_LIST_ITEM_START_RE.match(text)) or len(text.split()) <= 35 or "...." in text
+            is_exercise_item = (
+                bool(_LIST_ITEM_START_RE.match(text))
+                or len(text.split()) <= 35
+                or "...." in text
+                or text.startswith("|")  # matching/fill-in tables inside a questions block
+            )
             if is_exercise_item:
                 append_piece(current_section or "أسئلة", "exercise", False, para)
                 continue
@@ -521,6 +566,7 @@ def _chunk_non_lesson_paras(
     heading_label: str,
     start_index: int,
     target_max_words: int,
+    unit: str | None = None,
 ) -> list[TextChunk]:
     if not paras:
         return []
@@ -539,7 +585,7 @@ def _chunk_non_lesson_paras(
         chunks.append(
             _make_chunk(
                 index=start_index + len(chunks),
-                unit=None,
+                unit=unit,
                 lesson_number=None,
                 lesson_title=None,
                 heading_path=heading_label,
@@ -584,7 +630,7 @@ def chunk_pages_with_structure(
     overlap_ratio: float = 0.12,
 ) -> list[TextChunk]:
     """Chunk cleaned pages using approved structure (hard lesson walls, section splits, size 300-600)."""
-    front_paras, lesson_paras, appendix_paras = _assign_paragraphs_to_buckets(pages, structure)
+    front_paras, lesson_paras, appendix_paras, unit_intro_paras = _assign_paragraphs_to_buckets(pages, structure)
     chunks: list[TextChunk] = []
 
     # 1. Front matter (before first lesson)
@@ -599,7 +645,21 @@ def chunk_pages_with_structure(
     )
 
     # 2. Each lesson strictly isolated (hard wall)
+    emitted_unit_intros: set[str] = set()
     for lesson_pos, lesson in enumerate(structure.lessons):
+        # Unit intro (cover, objectives, تمهيد) goes right before the unit's first lesson.
+        if lesson.unit and lesson.unit not in emitted_unit_intros:
+            emitted_unit_intros.add(lesson.unit)
+            chunks.extend(
+                _chunk_non_lesson_paras(
+                    unit_intro_paras.get(lesson.unit) or [],
+                    kind="front_matter",
+                    heading_label=lesson.unit,
+                    start_index=len(chunks),
+                    target_max_words=target_max_words,
+                    unit=lesson.unit,
+                )
+            )
         paras = lesson_paras.get(lesson_pos) or []
         if not paras:
             continue
