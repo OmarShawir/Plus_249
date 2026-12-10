@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "ask": "tsx scripts/ask-cli.ts"
+    "ask": "tsx scripts/ask-cli.ts",
+    "eval": "tsx eval/run-eval.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
