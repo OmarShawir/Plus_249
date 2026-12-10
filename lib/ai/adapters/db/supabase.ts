@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { CacheKey, CachedAnswer, QaCacheStore } from '@/lib/ai/cache';
+import type { FeedbackRow, FeedbackStore } from '@/lib/ai/feedback';
 import type { RateLimitStore } from '@/lib/ai/rate-limit';
 import type { UsageLogRow, UsageLogStore } from '@/lib/ai/usage-log';
 
@@ -101,5 +102,19 @@ export class SupabaseUsageLogStore implements UsageLogStore {
       error_code: row.errorCode ?? null,
     });
     if (error) throw new Error(`Supabase usage_log insert failed: ${error.message}`);
+  }
+}
+
+export class SupabaseFeedbackStore implements FeedbackStore {
+  constructor(private readonly client: SupabaseClient) {}
+
+  async insert(row: FeedbackRow): Promise<void> {
+    const { error } = await this.client.from('feedback').insert({
+      subject_id: row.subjectId,
+      question: row.question,
+      answer: row.answer,
+      note: row.note ?? null,
+    });
+    if (error) throw new Error(`Supabase feedback insert failed: ${error.message}`);
   }
 }
