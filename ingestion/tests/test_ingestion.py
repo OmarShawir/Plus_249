@@ -257,5 +257,29 @@ def test_blocked_reason_detects_recitation_and_prompt_block():
     assert blocked_reason(normal_stop) is None
 
 
+def test_exercise_item_regex_covers_textbook_numbering_styles():
+    from murshid_ingest.chunk import _EXERCISE_ITEM_START_RE, _LIST_ITEM_START_RE
+
+    for item in ["1 - ما الأسباب ؟", "۱. أشرح العبارة", "( أ ) معاهدة سيفرز", "(ب) معاهدة لوزان", "٣/ حزب", "١. اكتب"]:
+        assert _EXERCISE_ITEM_START_RE.match(item), item
+    # Plain prose must not look like a question item.
+    assert not _EXERCISE_ITEM_START_RE.match("الجمعية التشريعية دخلت الحكومتان في مفاوضات")
+    # The heading-detection regex stays narrow so "(٤) سياسة فرق تسد:" remains a section heading.
+    assert not _LIST_ITEM_START_RE.match("(٤) سياسة فرق تسد:")
+
+
+def test_activity_block_releases_lesson_prose_glued_by_ocr():
+    from murshid_ingest.chunk import _is_exercise_line
+
+    # Inside an activity, only task-like lines belong to the exercise.
+    assert _is_exercise_line("اكتب مقالاً عن الحركة الوطنية السودانية .", "نشاط")
+    assert _is_exercise_line("١. ارجع إلى نص اتفاقية سايكس بيكو", "نشاط")
+    assert not _is_exercise_line("تتميز حركات التحرر العربية بمجموعة من السمات المشتركة بينها :", "نشاط")
+    # End-of-lesson questions stay lenient for short items, strict for long prose.
+    assert _is_exercise_line("ب. تنتمي أسرة محمد أحمد لقبيلة الدناقلة . ( )", "أسئلة")
+    long_prose = "وبعد انتهاء الحرب تداعت الدول الأوربية إلى فرساي " * 8
+    assert not _is_exercise_line("٢. " + long_prose, "أسئلة")
+
+
 if __name__ == "__main__":
     unittest.main()

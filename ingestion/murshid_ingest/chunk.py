@@ -39,6 +39,16 @@ _EXERCISE_HEADING_RE = re.compile(
 _LIST_ITEM_START_RE = re.compile(
     r"^(?:[0-9\u0660-\u0669]+[\.\-\)]|[أابجدهوزحطيكلمنسعفصقرشتثخذضظغ][\.\-\)]|[-•*])\s+"
 )
+# Wider than _LIST_ITEM_START_RE: also "1 - ", "۱." (Extended Arabic-Indic digits) and "( أ )".
+# Used only inside a questions block, so numbered section headings elsewhere keep working.
+_EXERCISE_ITEM_START_RE = re.compile(
+    r"^(?:"
+    r"[0-9\u0660-\u0669\u06F0-\u06F9]+\s?[\.\-\)/]"  # 1. / 1 - / ١) / ۱. / 1/
+    r"|[أابجدهوزحطيكلمنسعفصقرشتثخذضظغ]\s?[\.\-\)]"  # أ. / ب - / ج)
+    r"|\(\s*(?:[0-9\u0660-\u0669\u06F0-\u06F9]+|[أابجدهوزحطيكلمنسعفصقرشتثخذضظغ])\s*\)"  # ( أ ) / (1)
+    r"|[-•*]"
+    r")\s+"
+)
 _ORDINAL_BULLET_RE = re.compile(
     r"^(?:أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|سابعاً|ثامناً|تاسعاً|عاشراً)\s*[:：]?$"
 )
@@ -415,6 +425,39 @@ def _assign_paragraphs_to_buckets(
     return front_paras, lesson_paras, appendix_paras, unit_intro_paras
 
 
+_BLANK_OR_ANSWER_RE = re.compile(r"\.{4,}|…|\(\s*\)")
+
+
+# Instruction verbs that open a task line ("اكتب ...", "١. ارسم ...").
+_TASK_VERB_RE = re.compile(
+    r"^(?:\S{1,4}\s*)?(?:اكتب|ارسم|أرسم|قارن|ارجع|أرجع|وضح|أوضح|اذكر|أذكر|عرف|عرّف|ناقش|أجب|اجب|أكمل|اكمل|"
+    r"ضع|رتب|حدد|استخرج|لخص|علل|اشرح|بين|بيّن|ابحث|اجمع|صمم|تتبع|ما\s|من\s|متى|كيف|لماذا|هل)"
+)
+_ACTIVITY_HEADINGS = ("نشاط", "أنشطة", "تدريب", "تدريبات")
+
+
+def _is_exercise_line(text: str, section: str | None = None) -> bool:
+    """True when a single line inside a questions/activity block is part of the exercise.
+
+    Long lines that read as prose (no question mark, blanks, answer brackets or table)
+    are lesson text that OCR placed after the exercise, so they leave the block.
+    Activities (نشاط) sit mid-lesson, so there every line must read as a task.
+    """
+    words = len(text.split())
+    if section and section.strip().startswith(_ACTIVITY_HEADINGS):
+        return bool(
+            _TASK_VERB_RE.match(text)
+            or "؟" in text
+            or _BLANK_OR_ANSWER_RE.search(text)
+            or text.startswith("|")
+        )
+    if words <= 35 or text.startswith("|"):
+        return True
+    if "؟" in text or _BLANK_OR_ANSWER_RE.search(text):
+        return True
+    return bool(_EXERCISE_ITEM_START_RE.match(text)) and words <= 60
+
+
 def _build_lesson_sections(lesson: ApprovedLesson, paras: list[_ParaUnit]) -> list[_SectionPiece]:
     """Split a lesson's paragraphs by section headings and detect the trailing أسئلة exercise block."""
     sections: list[_SectionPiece] = []
@@ -454,7 +497,20 @@ def _build_lesson_sections(lesson: ApprovedLesson, paras: list[_ParaUnit]) -> li
                 )
             )
 
-    for idx, para in enumerate(paras):
+    def split_lines(para: _ParaUnit) -> list[_ParaUnit]:
+        return [
+            _ParaUnit(para.pdf_page, para.printed_page, ln.strip())
+            for ln in para.text.split("\n")
+            if ln.strip()
+        ]
+
+    # A worklist, so exercise paragraphs can be split into lines and classified one by one:
+    # OCR often glues an activity line and the lesson prose after it into one paragraph.
+    queue: list[_ParaUnit] = list(paras)
+    idx = -1
+    while idx + 1 < len(queue):
+        idx += 1
+        para = queue[idx]
         text = para.text.strip()
         if not text:
             continue
@@ -479,18 +535,21 @@ def _build_lesson_sections(lesson: ApprovedLesson, paras: list[_ParaUnit]) -> li
         if _EXERCISE_HEADING_RE.match(text):
             in_exercise = True
             current_section = _clean_heading_label(text)
-            if len(text.split()) > 5 or "\n" in text:
+            if "\n" in text:
+                first, *rest = split_lines(para)
+                queue[idx + 1 : idx + 1] = rest
+                text = first.text
+                para = first
+            if len(text.split()) > 5:
                 append_piece(current_section, "exercise", False, para)
             continue
 
         if in_exercise:
-            is_exercise_item = (
-                bool(_LIST_ITEM_START_RE.match(text))
-                or len(text.split()) <= 35
-                or "...." in text
-                or text.startswith("|")  # matching/fill-in tables inside a questions block
-            )
-            if is_exercise_item:
+            if "\n" in text:
+                queue[idx : idx + 1] = split_lines(para)
+                idx -= 1
+                continue
+            if _is_exercise_line(text, current_section):
                 append_piece(current_section or "أسئلة", "exercise", False, para)
                 continue
             # Long non-list prose (e.g. archival document page after أسئلة) returns to retrievable text
