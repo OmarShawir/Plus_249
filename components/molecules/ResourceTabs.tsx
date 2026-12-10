@@ -1,10 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { BookOpen, FileText, Clock, Video } from "lucide-react";
+import { BookOpen, FileText, Clock, Video, Sparkles } from "lucide-react";
 import DownloadButton, { ViewButton } from "@/components/atoms/DownloadButton";
 import VideoCard from "@/components/atoms/VideoCard";
+import { isMurshidSubject } from "@/lib/ai/subjects";
+
+// Inlined at build time: with the flag off, the minifier drops every Murshid branch below.
+const MURSHID_ENABLED = process.env.NEXT_PUBLIC_MURSHID_ENABLED === "true";
+
+// Loaded only when the Murshid tab is opened (client-side: the SSG render always
+// starts on the books tab), so the page's initial JS stays the same.
+const ChatPanel = MURSHID_ENABLED ? lazy(() => import("@/components/molecules/ChatPanel")) : null;
 
 type Resource = {
   id: string;
@@ -26,49 +34,77 @@ type ResourcesData = {
 
 const UNIFIED_COLOR = "#007EA7";
 
-const TABS = [
+const RESOURCE_TABS = [
   { id: "books", label: "الكتاب المدرسي", icon: BookOpen },
   { id: "worksheets", label: "أوراق العمل", icon: FileText },
   { id: "exams", label: "الامتحانات السابقة", icon: Clock },
   { id: "videos", label: "فيديوهات الشرح", icon: Video },
 ] as const;
 
-type TabId = (typeof TABS)[number]["id"];
+const MURSHID_TAB = { id: "murshid", label: "المرشد", icon: Sparkles } as const;
+
+type ResourceTabId = (typeof RESOURCE_TABS)[number]["id"];
+type TabId = ResourceTabId | typeof MURSHID_TAB.id;
 
 export default function ResourceTabs({
   resources,
+  subjectId,
+  subjectTitle,
 }: {
   resources: ResourcesData;
+  subjectId?: string;
+  subjectTitle?: string;
 }) {
+  const showMurshid = MURSHID_ENABLED && !!subjectId && isMurshidSubject(subjectId);
+  const tabs: ReadonlyArray<{ id: TabId; label: string; icon: typeof BookOpen }> =
+    showMurshid ? [...RESOURCE_TABS, MURSHID_TAB] : RESOURCE_TABS;
+
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab") as TabId | null;
   const [activeTab, setActiveTab] = useState<TabId>(
-    tabParam && TABS.some((t) => t.id === tabParam) ? tabParam : "books",
+    tabParam && tabs.some((t) => t.id === tabParam) ? tabParam : "books",
   );
 
   useEffect(() => {
-    if (tabParam && TABS.some((t) => t.id === tabParam)) {
+    if (tabParam && tabs.some((t) => t.id === tabParam)) {
       setActiveTab(tabParam);
     }
+    // `tabs` only changes with build-time flags and the subject.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tabParam]);
 
-  const current = resources[activeTab];
-  const activeTabData = TABS.find((t) => t.id === activeTab)!;
+  const tabBarRef = useRef<HTMLDivElement>(null);
+  const activeButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    // Keep the active tab visible in the horizontally scrolling bar (mobile),
+    // scrolling only the bar itself, never the page.
+    const bar = tabBarRef.current;
+    const button = activeButtonRef.current;
+    if (!bar || !button) return;
+    const barRect = bar.getBoundingClientRect();
+    const btnRect = button.getBoundingClientRect();
+    if (btnRect.left < barRect.left) bar.scrollLeft -= barRect.left - btnRect.left;
+    else if (btnRect.right > barRect.right) bar.scrollLeft += btnRect.right - barRect.right;
+  }, [activeTab]);
+
+  const current = activeTab === "murshid" ? [] : resources[activeTab];
 
   return (
     <div>
       {/* Tab Bar */}
       <div
+        ref={tabBarRef}
         className="flex overflow-x-auto border-b scrollbar-hide gap-1 pb-0"
         style={{ borderColor: "var(--border)" }}
       >
-        {TABS.map((tab) => {
+        {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
-          const count = resources[tab.id].length;
+          const count = tab.id === "murshid" ? null : resources[tab.id].length;
           return (
             <button
               key={tab.id}
+              ref={isActive ? activeButtonRef : undefined}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-3 text-sm font-medium whitespace-nowrap border-b-2 transition-all ${
                 isActive ? "border-current" : "border-transparent"
@@ -80,6 +116,7 @@ export default function ResourceTabs({
             >
               <Icon size={15} />
               {tab.label}
+              {count !== null && (
               <span
                 className="text-xs rounded-full px-1.5 py-0.5"
                 style={{
@@ -91,6 +128,7 @@ export default function ResourceTabs({
               >
                 {count}
               </span>
+              )}
             </button>
           );
         })}
@@ -98,7 +136,17 @@ export default function ResourceTabs({
 
       {/* Tab Content */}
       <div className="pt-6 animate-fade-in" key={activeTab}>
-        {activeTab === "videos" ? (
+        {ChatPanel && activeTab === "murshid" && subjectId ? (
+          <Suspense
+            fallback={
+              <div className="py-12 text-center text-sm" style={{ color: "var(--text-muted)" }}>
+                جارٍ تحميل المرشد…
+              </div>
+            }
+          >
+            <ChatPanel subjectId={subjectId} subjectTitle={subjectTitle ?? ""} />
+          </Suspense>
+        ) : activeTab === "videos" ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {current.map((resource) => (
               <VideoCard
@@ -132,7 +180,7 @@ export default function ResourceTabs({
           </div>
         )}
 
-        {current.length === 0 && (
+        {activeTab !== "murshid" && current.length === 0 && (
           <div
             className="text-center py-12"
             style={{ color: "var(--text-muted)" }}

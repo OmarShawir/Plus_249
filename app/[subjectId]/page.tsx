@@ -119,7 +119,11 @@ export default function SubjectPage({ params }: Props) {
       {/* Resource Tabs */}
       <div className="max-w-4xl mx-auto px-4 py-8">
         <Suspense fallback={null}>
-          <ResourceTabs resources={subject.resources} />
+          <ResourceTabs
+            resources={subject.resources}
+            subjectId={subject.id}
+            subjectTitle={subject.title}
+          />
         </Suspense>
       </div>
 
