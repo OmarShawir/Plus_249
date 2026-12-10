@@ -13,6 +13,7 @@ export interface RetrievedChunk {
   content: string;
   similarity: number; // semantic leg cosine similarity (0 if keyword-only)
   score: number; // fused RRF score
+  keywordCoverage?: number; // share of the question's lexemes found in the chunk (0..1)
 }
 
 export interface Citation {

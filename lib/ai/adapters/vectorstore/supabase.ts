@@ -15,6 +15,7 @@ interface HybridSearchRow {
   content: string;
   similarity: number;
   score: number;
+  keyword_coverage?: number | null;
 }
 
 interface BookRow {
@@ -75,6 +76,10 @@ export class SupabaseVectorStore implements VectorStore {
       content: row.content,
       similarity: Number(row.similarity),
       score: Number(row.score),
+      keywordCoverage:
+        row.keyword_coverage === undefined || row.keyword_coverage === null
+          ? undefined
+          : Number(row.keyword_coverage),
     }));
   }
 
