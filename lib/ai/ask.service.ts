@@ -74,6 +74,8 @@ export interface AskInput {
   deviceId: string;
   ip: string;
   signal?: AbortSignal;
+  /** Optional observer for evaluation and debugging; never affects the answer. */
+  onRetrieved?: (info: { chunks: RetrievedChunk[]; refusedByGuard: boolean }) => void;
 }
 
 export const DEFAULT_KEYWORD_COVERAGE_THRESHOLD = 0.6;
@@ -185,7 +187,13 @@ export async function startAsk(input: AskInput, deps: AskDeps): Promise<AsyncIte
   const topSimilarity = chunks.length ? Math.max(...chunks.map((c) => c.similarity)) : undefined;
 
   // 6. Guard: refuse without an LLM call.
-  if (shouldRefuseByRetrieval(chunks, config.similarityThreshold, config.keywordCoverageThreshold)) {
+  const refusedByGuard = shouldRefuseByRetrieval(
+    chunks,
+    config.similarityThreshold,
+    config.keywordCoverageThreshold
+  );
+  input.onRetrieved?.({ chunks, refusedByGuard });
+  if (refusedByGuard) {
     logUsage(deps.usageLog, {
       ...baseLog,
       cacheHit: false,
