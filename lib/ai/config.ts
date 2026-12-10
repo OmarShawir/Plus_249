@@ -80,6 +80,7 @@ const rawEnvSchema = z.object({
   LLM_MODEL: optionalTrimmed,
   LLM_MAX_OUTPUT_TOKENS: positiveIntFromEnv('LLM_MAX_OUTPUT_TOKENS', 700),
   LLM_TEMPERATURE: numberInRangeFromEnv('LLM_TEMPERATURE', 0.2, 0, 2),
+  LLM_TIMEOUT_MS: positiveIntFromEnv('LLM_TIMEOUT_MS', 30000),
   GEMINI_API_KEY: optionalTrimmed,
 
   EMBED_PROVIDER: optionalTrimmed.transform((v) => v ?? 'gemini'),
@@ -92,6 +93,7 @@ const rawEnvSchema = z.object({
   RETRIEVAL_TOP_N: positiveIntFromEnv('RETRIEVAL_TOP_N', 6),
   RETRIEVAL_CANDIDATES: positiveIntFromEnv('RETRIEVAL_CANDIDATES', 20),
   SIMILARITY_THRESHOLD: numberInRangeFromEnv('SIMILARITY_THRESHOLD', 0.55, 0, 1),
+  KEYWORD_COVERAGE_THRESHOLD: numberInRangeFromEnv('KEYWORD_COVERAGE_THRESHOLD', 0.6, 0, 1),
 
   RL_PER_MINUTE: positiveIntFromEnv('RL_PER_MINUTE', 5),
   RL_PER_DAY: positiveIntFromEnv('RL_PER_DAY', 30),
@@ -109,6 +111,7 @@ export interface MurshidConfig {
     model: string;
     maxOutputTokens: number;
     temperature: number;
+    timeoutMs: number;
     apiKey: string;
   };
   embeddings: {
@@ -125,6 +128,7 @@ export interface MurshidConfig {
     topN: number;
     candidates: number;
     similarityThreshold: number;
+    keywordCoverageThreshold: number;
   };
   rateLimit: {
     perMinute: number;
@@ -208,6 +212,7 @@ export function parseMurshidConfig(
       model: data.LLM_MODEL ?? '',
       maxOutputTokens: data.LLM_MAX_OUTPUT_TOKENS,
       temperature: data.LLM_TEMPERATURE,
+      timeoutMs: data.LLM_TIMEOUT_MS,
       apiKey: data.GEMINI_API_KEY ?? '',
     },
     embeddings: {
@@ -224,6 +229,7 @@ export function parseMurshidConfig(
       topN: data.RETRIEVAL_TOP_N,
       candidates: data.RETRIEVAL_CANDIDATES,
       similarityThreshold: data.SIMILARITY_THRESHOLD,
+      keywordCoverageThreshold: data.KEYWORD_COVERAGE_THRESHOLD,
     },
     rateLimit: {
       perMinute: data.RL_PER_MINUTE,
