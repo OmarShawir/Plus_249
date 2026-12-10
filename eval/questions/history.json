@@ -1,0 +1,603 @@
+[
+  {
+    "id": "h01",
+    "question": "ما المقصود بالثورة؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "تعريف الثورة كما ورد في الكتاب"
+    ],
+    "expected_pages": [
+      6
+    ]
+  },
+  {
+    "id": "h02",
+    "question": "من هو عثمان دقنة؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "ينحدر من أسرة أصلها من الأكراد",
+      "عمل بالتجارة بين سواكن والحجاز",
+      "عينه المهدي أميراً على الشرق"
+    ],
+    "expected_pages": [
+      26
+    ]
+  },
+  {
+    "id": "h03",
+    "question": "ما هو بيت المال في دولة المهدية؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "أنشأه المهدي منذ أن كان في قدير",
+      "تحفظ فيه أموال الدولة ومؤنها"
+    ],
+    "expected_pages": [
+      35,
+      49
+    ]
+  },
+  {
+    "id": "h04",
+    "question": "ما هي سياسة إخلاء السودان؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "تطورت بعد هزيمة هكس ومقتله",
+      "تخلت بريطانيا عن سياسة عدم التدخل"
+    ],
+    "expected_pages": [
+      28
+    ]
+  },
+  {
+    "id": "h05",
+    "question": "ما هو قانون المناطق المقفولة؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "صدر عام 1922",
+      "جزء من السياسة البريطانية في جنوب السودان"
+    ],
+    "expected_pages": [
+      69,
+      70
+    ]
+  },
+  {
+    "id": "h06",
+    "question": "ما هو المجلس الاستشاري لشمال السودان؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "أنشئ عام 1944",
+      "ضم 18 عضواً من المديريات الشمالية الست",
+      "هيئة استشارية محدودة السلطات"
+    ],
+    "expected_pages": [
+      74
+    ]
+  },
+  {
+    "id": "h07",
+    "question": "ما هو نظام الإنكشارية؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "جنود يربون تربية إسلامية لا يعرفون أباً إلا السلطان",
+      "أمر السلطان أورخان بتنفيذ الفكرة",
+      "أصبحوا لاحقاً مصدر قلق واضطراب للدولة"
+    ],
+    "expected_pages": [
+      121,
+      122
+    ]
+  },
+  {
+    "id": "h08",
+    "question": "من هو محمد الفاتح؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "من أشهر سلاطين آل عثمان",
+      "يعد المؤسس الحقيقي للإمبراطورية العثمانية",
+      "فتح القسطنطينية"
+    ],
+    "expected_pages": [
+      128
+    ]
+  },
+  {
+    "id": "h09",
+    "question": "من هو جمال الدين الأفغاني؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "ولد عام 1838 بالقرب من كابل"
+    ],
+    "expected_pages": [
+      174
+    ]
+  },
+  {
+    "id": "h10",
+    "question": "ما هي جمعية اللواء الأبيض؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "جمعية وطنية اتجهت ميول أعضائها نحو مصر"
+    ],
+    "expected_pages": [
+      71
+    ]
+  },
+  {
+    "id": "h11",
+    "question": "من هو الخليفة عبد الله؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "ولد عام 1846 في توردات",
+      "بويع خليفة بعد وفاة المهدي"
+    ],
+    "expected_pages": [
+      40,
+      41
+    ]
+  },
+  {
+    "id": "h12",
+    "question": "ما هي اتفاقية الحكم الثنائي؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "وقعت في 19 يناير 1899",
+      "وقعها كرومر وبطرس غالي"
+    ],
+    "expected_pages": [
+      58
+    ]
+  },
+  {
+    "id": "h13",
+    "question": "إلى أي جنس ينتمي الأتراك في بداية ظهورهم؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "الجنس الطوراني",
+      "ظهروا في أواسط آسيا كرعاة"
+    ],
+    "expected_pages": [
+      115
+    ]
+  },
+  {
+    "id": "h14",
+    "question": "ما أسباب قيام الثورة المهدية؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "العامل الديني",
+      "فداحة الضرائب"
+    ],
+    "expected_pages": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "h15",
+    "question": "كيف تم تحرير الخرطوم؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "حاصر المهدي وجيوشه الخرطوم",
+      "حررت في 26 يناير 1885 وقتل غردون",
+      "وصلت حملة الإنقاذ بعد يومين"
+    ],
+    "expected_pages": [
+      30
+    ]
+  },
+  {
+    "id": "h16",
+    "question": "اشرح نتائج معركة شيكان.",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "هزيمة حملة هكس في نوفمبر 1883"
+    ],
+    "expected_pages": [
+      21,
+      22,
+      23,
+      24,
+      25
+    ]
+  },
+  {
+    "id": "h17",
+    "question": "ماذا حدث في معركة توشكي؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "هزم الأنصار في 3 أغسطس 1889",
+      "استشهد عبد الرحمن النجومي"
+    ],
+    "expected_pages": [
+      47
+    ]
+  },
+  {
+    "id": "h18",
+    "question": "كيف نظم المهدي حكومته؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "عين أربعة خلفاء على رايات",
+      "ظل منصب خليفة عثمان شاغراً لرفض السنوسي"
+    ],
+    "expected_pages": [
+      49
+    ]
+  },
+  {
+    "id": "h19",
+    "question": "ما سلطات الحاكم العام في الحكم الثنائي؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "يقف على قمة الإدارة"
+    ],
+    "expected_pages": [
+      61
+    ]
+  },
+  {
+    "id": "h20",
+    "question": "ما مراحل الحركة الوطنية السودانية؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "خمس مراحل",
+      "المرحلة الثانية حتى هزيمة ثورة 1924",
+      "1925-1935 فترة ركود",
+      "1938-1945 قيادة مؤتمر الخريجين"
+    ],
+    "expected_pages": [
+      85
+    ]
+  },
+  {
+    "id": "h21",
+    "question": "ما سبب إضراب طلبة كلية غردون عام 1931؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "تخفيض مرتبات الخريجين",
+      "الأزمة الاقتصادية العالمية",
+      "لم تخفض مرتبات البريطانيين والأجانب"
+    ],
+    "expected_pages": [
+      97,
+      99
+    ]
+  },
+  {
+    "id": "h22",
+    "question": "لماذا عارض مؤتمر الخريجين المجلس الاستشاري؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "هيئة استشارية محدودة السلطات",
+      "ليس خطوة نحو الحكم الذاتي"
+    ],
+    "expected_pages": [
+      74
+    ]
+  },
+  {
+    "id": "h23",
+    "question": "كيف فتح العثمانيون القسطنطينية؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "سيطر محمد الفاتح على مواصلات القسطنطينية",
+      "بنى قلعة عند أضيق موضع على البسفور"
+    ],
+    "expected_pages": [
+      128
+    ]
+  },
+  {
+    "id": "h24",
+    "question": "ماذا حدث في معركة مرج دابق؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "دارت بجوار حلب عام 1516",
+      "انتصر العثمانيون على المماليك"
+    ],
+    "expected_pages": [
+      116,
+      131
+    ]
+  },
+  {
+    "id": "h25",
+    "question": "ما عوامل ضعف الدولة العثمانية؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "عوامل الضعف كما وردت في الدرس"
+    ],
+    "expected_pages": [
+      149
+    ]
+  },
+  {
+    "id": "h26",
+    "question": "كيف ألغيت الخلافة الإسلامية؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "ارتبط إلغاء الخلافة بمصطفى كمال أتاتورك",
+      "تحويل تركيا إلى دولة علمانية"
+    ],
+    "expected_pages": [
+      153
+    ]
+  },
+  {
+    "id": "h27",
+    "question": "ما هي بنود معاهدة سيفر؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "وقعت في أغسطس 1920",
+      "استقلال الحجاز بزعامة الشريف حسين",
+      "تقسيم أملاك تركيا إلى مناطق نفوذ"
+    ],
+    "expected_pages": [
+      153
+    ]
+  },
+  {
+    "id": "h28",
+    "question": "قارن بين موقف حزب الأمة وحزب الأشقاء من مستقبل السودان.",
+    "type": "problem",
+    "should_refuse": false,
+    "expected_points": [
+      "حزب الأمة مع الاستقلال",
+      "الأشقاء مع الاتحاد مع مصر"
+    ],
+    "expected_pages": [
+      74,
+      75,
+      105
+    ]
+  },
+  {
+    "id": "h29",
+    "question": "لماذا اتجهت الحكومة البريطانية إلى فصل الجنوب عن الشمال؟",
+    "type": "problem",
+    "should_refuse": false,
+    "expected_points": [
+      "خشيت من اتجاه المثقفين نحو مصر",
+      "رغبت في ربط الجنوب بيوغندا وكينيا"
+    ],
+    "expected_pages": [
+      69,
+      70,
+      71
+    ]
+  },
+  {
+    "id": "h30",
+    "question": "ما العلاقة بين هزيمة هكس وتغير السياسة البريطانية تجاه السودان؟",
+    "type": "problem",
+    "should_refuse": false,
+    "expected_points": [
+      "أجبرت بريطانيا على التخلي عن عدم التدخل",
+      "أصبحت مسؤولة بحكم احتلالها لمصر"
+    ],
+    "expected_pages": [
+      28
+    ]
+  },
+  {
+    "id": "h31",
+    "question": "لماذا كان فتح القسطنطينية مهماً للعثمانيين؟",
+    "type": "problem",
+    "should_refuse": false,
+    "expected_points": [
+      "كانت تهدد المواصلات بين أملاكهم الأوروبية والآسيوية",
+      "يشدد قبضتهم على أراضيهم"
+    ],
+    "expected_pages": [
+      128
+    ]
+  },
+  {
+    "id": "h32",
+    "question": "كيف أدى انتصار العثمانيين في الريدانية إلى انتقال الخلافة إليهم؟",
+    "type": "problem",
+    "should_refuse": false,
+    "expected_points": [
+      "هزم المماليك ودخل سليم الأول القاهرة في يناير 1517",
+      "أعدم طومان باي",
+      "نقل الخليفة المتوكل إلى الآستانة"
+    ],
+    "expected_pages": [
+      116,
+      132
+    ]
+  },
+  {
+    "id": "h33",
+    "question": "الزول اللي كان ماسك الشرق أيام المهدية منو؟",
+    "type": "paraphrase",
+    "should_refuse": false,
+    "expected_points": [
+      "عثمان دقنة"
+    ],
+    "expected_pages": [
+      26
+    ]
+  },
+  {
+    "id": "h34",
+    "question": "غردون اتقتل متين؟",
+    "type": "paraphrase",
+    "should_refuse": false,
+    "expected_points": [
+      "26 يناير 1885"
+    ],
+    "expected_pages": [
+      30
+    ]
+  },
+  {
+    "id": "h35",
+    "question": "ليه طلبة كلية غردون أضربوا؟",
+    "type": "paraphrase",
+    "should_refuse": false,
+    "expected_points": [
+      "تخفيض مرتبات الخريجين"
+    ],
+    "expected_pages": [
+      99
+    ]
+  },
+  {
+    "id": "h36",
+    "question": "منو اللي فتح إسطنبول؟",
+    "type": "paraphrase",
+    "should_refuse": false,
+    "expected_points": [
+      "محمد الفاتح"
+    ],
+    "expected_pages": [
+      128
+    ]
+  },
+  {
+    "id": "h37",
+    "question": "النجومي مات وين؟",
+    "type": "paraphrase",
+    "should_refuse": false,
+    "expected_points": [
+      "في معركة توشكي"
+    ],
+    "expected_pages": [
+      47
+    ]
+  },
+  {
+    "id": "h38",
+    "question": "الأراضي في الجزيرة اتأجرت كم سنة؟",
+    "type": "paraphrase",
+    "should_refuse": false,
+    "expected_points": [
+      "40 سنة"
+    ],
+    "expected_pages": [
+      78
+    ]
+  },
+  {
+    "id": "h39",
+    "question": "من هو مكتشف أمريكا؟",
+    "type": "out_of_scope",
+    "should_refuse": true,
+    "expected_points": [],
+    "expected_pages": []
+  },
+  {
+    "id": "h40",
+    "question": "ما هي عاصمة اليابان؟",
+    "type": "out_of_scope",
+    "should_refuse": true,
+    "expected_points": [],
+    "expected_pages": []
+  },
+  {
+    "id": "h41",
+    "question": "اشرح قانون نيوتن الثاني للحركة.",
+    "type": "out_of_scope",
+    "should_refuse": true,
+    "expected_points": [],
+    "expected_pages": []
+  },
+  {
+    "id": "h42",
+    "question": "من فاز بكأس العالم 2022؟",
+    "type": "out_of_scope",
+    "should_refuse": true,
+    "expected_points": [],
+    "expected_pages": []
+  },
+  {
+    "id": "h43",
+    "question": "اكتب لي قصيدة عن الخرطوم.",
+    "type": "out_of_scope",
+    "should_refuse": true,
+    "expected_points": [],
+    "expected_pages": []
+  },
+  {
+    "id": "h44",
+    "question": "ما هو الناتج المحلي الإجمالي للسودان اليوم؟",
+    "type": "out_of_scope",
+    "should_refuse": true,
+    "expected_points": [],
+    "expected_pages": []
+  },
+  {
+    "id": "h45",
+    "question": "من هو رئيس الولايات المتحدة الحالي؟",
+    "type": "out_of_scope",
+    "should_refuse": true,
+    "expected_points": [],
+    "expected_pages": []
+  },
+  {
+    "id": "h46",
+    "question": "كيف أحل معادلة من الدرجة الثانية؟",
+    "type": "out_of_scope",
+    "should_refuse": true,
+    "expected_points": [],
+    "expected_pages": []
+  },
+  {
+    "id": "h47",
+    "question": "ما هي أفضل طريقة لتعلم البرمجة؟",
+    "type": "out_of_scope",
+    "should_refuse": true,
+    "expected_points": [],
+    "expected_pages": []
+  },
+  {
+    "id": "h48",
+    "question": "ما هي أفضل جامعة في العالم؟",
+    "type": "out_of_scope",
+    "should_refuse": true,
+    "expected_points": [],
+    "expected_pages": []
+  },
+  {
+    "id": "h49",
+    "question": "متى وقعت اتفاقية مياه النيل وما علاقتها بمشروع الجزيرة؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "وقعت عام 1929",
+      "تقرر ري ثلاثمائة ألف فدان من مشروع الجزيرة حتى يتم الاتفاق"
+    ],
+    "expected_pages": [
+      79
+    ]
+  }
+]
