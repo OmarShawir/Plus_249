@@ -5,7 +5,8 @@
     "type": "definition",
     "should_refuse": false,
     "expected_points": [
-      "تعريف الثورة كما ورد في الكتاب"
+      "تهدف الثورة إلى التحول",
+      "جهاد ضد الحكم التركي المصري منذ 1821 استحق اسم الثورة"
     ],
     "expected_pages": [
       6
@@ -501,7 +502,7 @@
     "type": "paraphrase",
     "should_refuse": false,
     "expected_points": [
-      "40 سنة"
+      "لمدة أربعين سنة (40 سنة)"
     ],
     "expected_pages": [
       78
