@@ -292,5 +292,25 @@ def test_printed_pages_follow_approved_offset_not_ocr_guess():
     assert [p.printed_page for p in fixed] == [None, "7", "15"]
 
 
+def test_split_section_chunks_cite_the_pages_they_cover():
+    from murshid_ingest.chunk import ApprovedLesson, chunk_pages_with_structure
+
+    lesson = ApprovedLesson("الوحدة الأولى", 7, "تحرير الخرطوم", 28, 36)
+    para = " ".join(["تطورت الأحداث في السودان بعد هزيمة هكس ومقتله"] * 14)  # ~112 words
+    pages = [
+        _page(36, "28", "الدرس السابع : تحرير الخرطوم\n\nسياسة إخلاء السودان :\n\n" + para + "\n\n" + para),
+        _page(37, "29", para + "\n\n" + para),
+        _page(38, "30", para + "\n\nوتمكنوا من تحرير الخرطوم وقتل غردون في ٢٦ يناير ١٨٨٥م ."),
+    ]
+    chunks = chunk_pages_with_structure(pages, _structure([lesson]), target_min_words=200, target_max_words=300)
+    text_chunks = [c for c in chunks if c.kind == "text"]
+    assert len(text_chunks) >= 2
+    # The first chunk must not claim the whole section; later chunks must start before its end.
+    assert text_chunks[0].pdf_page_end < 38
+    khartoum = next(c for c in text_chunks if "قتل غردون" in c.content)
+    assert khartoum.pdf_page_start <= 38 <= khartoum.pdf_page_end
+    assert text_chunks[1].pdf_page_start < 38
+
+
 if __name__ == "__main__":
     unittest.main()

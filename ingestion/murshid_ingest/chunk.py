@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
@@ -155,6 +155,9 @@ class _SectionPiece:
     printed_page_start: str | None
     printed_page_end: str | None
     text: str
+    # (pdf_page, printed_page) of each "\n\n"-separated paragraph in `text`, so a long
+    # section split across several chunks can cite the pages each chunk really covers.
+    para_pages: list[tuple[int, str | None]] = field(default_factory=list)
 
 
 def chunks_output_dir(book: BookSpec) -> Path:
@@ -480,6 +483,7 @@ def _build_lesson_sections(lesson: ApprovedLesson, paras: list[_ParaUnit]) -> li
             prev = sections[-1]
             sep = "\n" if kind == "exercise" else "\n\n"
             prev.text = f"{prev.text}{sep}{para.text}"
+            prev.para_pages.append((para.pdf_page, para.printed_page))
             prev.pdf_page_end = para.pdf_page
             if para.printed_page:
                 prev.printed_page_end = para.printed_page
@@ -494,6 +498,7 @@ def _build_lesson_sections(lesson: ApprovedLesson, paras: list[_ParaUnit]) -> li
                     printed_page_start=para.printed_page,
                     printed_page_end=para.printed_page,
                     text=para.text,
+                    para_pages=[(para.pdf_page, para.printed_page)],
                 )
             )
 
@@ -833,8 +838,15 @@ def chunk_pages_with_structure(
                 flush_lesson_text(with_overlap=False)
 
             sub_paras = [p.strip() for p in sec.text.split("\n\n") if p.strip()]
+            # Per-paragraph pages; fall back to the section range if they don't line up.
+            if len(sec.para_pages) == len(sub_paras):
+                page_of = sec.para_pages
+            else:
+                page_of = [(sec.pdf_page_start, sec.printed_page_start)] * len(sub_paras)
+                if page_of:
+                    page_of[-1] = (sec.pdf_page_end, sec.printed_page_end)
             first_of_sec = True
-            for sub_p in sub_paras:
+            for sub_p, (p_pdf, p_printed) in zip(sub_paras, page_of):
                 for piece in _split_long_text(sub_p, target_max_words):
                     if first_of_sec and sec.section_heading and not piece.startswith(sec.section_heading):
                         piece = f"{sec.section_heading}:\n{piece}"
@@ -846,15 +858,15 @@ def chunk_pages_with_structure(
 
                     if not buf_texts:
                         buf_start_section = sec.section_heading
-                        buf_pdf_start = sec.pdf_page_start
-                        buf_pr_start = sec.printed_page_start
+                        buf_pdf_start = p_pdf
+                        buf_pr_start = p_printed
 
                     buf_texts.append(piece)
                     buf_words += pw
                     buf_last_section = sec.section_heading
-                    buf_pdf_end = sec.pdf_page_end
-                    if sec.printed_page_end:
-                        buf_pr_end = sec.printed_page_end
+                    buf_pdf_end = p_pdf
+                    if p_printed:
+                        buf_pr_end = p_printed
 
         flush_lesson_text(with_overlap=False)
 
