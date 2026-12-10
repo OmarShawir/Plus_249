@@ -10,7 +10,7 @@
 import { loadEnvConfig } from '@next/env';
 import { AskError, startAsk } from '@/lib/ai/ask.service';
 import { parseMurshidConfig } from '@/lib/ai/config';
-import { createAskDeps } from '@/lib/ai/runtime';
+import { createRuntime } from '@/lib/ai/runtime';
 
 async function main(): Promise<number> {
   loadEnvConfig(process.cwd(), true);
@@ -30,7 +30,7 @@ async function main(): Promise<number> {
 
   // The CLI always runs the service, even while the public feature flag is off.
   const config = parseMurshidConfig({ ...process.env, NEXT_PUBLIC_MURSHID_ENABLED: 'true' });
-  const deps = createAskDeps(config);
+  const { deps } = createRuntime(config);
 
   try {
     const events = await startAsk(

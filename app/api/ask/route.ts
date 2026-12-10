@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { AskError, startAsk, type AskDeps, type AskEvent } from '@/lib/ai/ask.service';
-import { getMurshidConfig, isMurshidEnabled, type MurshidConfig } from '@/lib/ai/config';
+import { AskError, startAsk, type AskEvent } from '@/lib/ai/ask.service';
+import { isMurshidEnabled } from '@/lib/ai/config';
 import { extractClientIp } from '@/lib/ai/rate-limit';
-import { createAskDeps } from '@/lib/ai/runtime';
+import { getRuntime, type MurshidRuntime } from '@/lib/ai/runtime';
 import { isMurshidSubject } from '@/lib/ai/subjects';
 
 export const runtime = 'nodejs';
@@ -15,17 +15,6 @@ function jsonError(status: number, code: string, extraHeaders: Record<string, st
     status,
     headers: { ...BASE_HEADERS, 'Content-Type': 'application/json; charset=utf-8', ...extraHeaders },
   });
-}
-
-let cached: { config: MurshidConfig; deps: AskDeps } | null = null;
-
-/** Build config + adapters once per server instance. Throws on invalid config. */
-function getRuntime() {
-  if (!cached) {
-    const config = getMurshidConfig();
-    cached = { config, deps: createAskDeps(config) };
-  }
-  return cached;
 }
 
 function buildBodySchema(maxQuestionChars: number) {
@@ -44,7 +33,7 @@ export async function POST(request: Request): Promise<Response> {
     return jsonError(503, 'DISABLED');
   }
 
-  let rt: ReturnType<typeof getRuntime>;
+  let rt: MurshidRuntime;
   try {
     rt = getRuntime();
   } catch (err) {
