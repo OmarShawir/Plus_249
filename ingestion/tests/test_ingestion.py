@@ -1,0 +1,194 @@
+"""Unit tests for murshid_ingest (normalization, cleaning, structuring, chunking, reporting)."""
+
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+INGESTION_DIR = Path(__file__).resolve().parent.parent
+REPO_ROOT = INGESTION_DIR.parent
+if str(INGESTION_DIR) not in sys.path:
+    sys.path.insert(0, str(INGESTION_DIR))
+
+from murshid_ingest.books import load_books, resolve_local_pdf
+from murshid_ingest.chunk import (
+    ApprovedLesson,
+    ApprovedStructure,
+    _matches_lesson_start,
+    chunk_pages_with_structure,
+)
+from murshid_ingest.clean import CleanedPage, clean_page_text
+from murshid_ingest.extract import detect_printed_page, parse_page_range
+from murshid_ingest.normalize_ar import normalize_arabic
+from murshid_ingest.report import find_date_number_chunks, find_suspicious_chunks
+from murshid_ingest.structure import structure_pages
+
+
+class NormalizeArabicVectorTests(unittest.TestCase):
+    def test_matches_shared_test_vectors(self) -> None:
+        vectors_path = REPO_ROOT / "docs" / "normalize-ar-tests.json"
+        vectors = json.loads(vectors_path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(vectors), 15)
+        for item in vectors:
+            with self.subTest(name=item["name"]):
+                self.assertEqual(normalize_arabic(item["input"]), item["expected"])
+
+
+class BooksAndExtractHelpersTests(unittest.TestCase):
+    def test_load_history_book(self) -> None:
+        books = load_books(subject_id="history")
+        self.assertEqual(len(books), 1)
+        self.assertEqual(books[0].subject_id, "history")
+        self.assertEqual(books[0].slug, "history-b1")
+        pdf = resolve_local_pdf(books[0], subject_book_count=1)
+        self.assertIsNotNone(pdf)
+
+    def test_parse_page_range(self) -> None:
+        self.assertEqual(parse_page_range("30-32", 275), [30, 31, 32])
+        self.assertEqual(parse_page_range("1-2,5", 10), [1, 2, 5])
+        with self.assertRaises(ValueError):
+            parse_page_range("40-30", 275)
+
+    def test_detect_printed_page(self) -> None:
+        self.assertEqual(detect_printed_page("نص الدرس\n\nالتاريخ للصف الثالث ٢٢"), ("22", "٢٢"))
+        self.assertEqual(detect_printed_page("نص\nالتاريخ للصف الثالث [٢٤]"), ("24", "٢٤"))
+        self.assertEqual(detect_printed_page("نص\nالتاريخ للصف الثالث | ٢٦"), ("26", "٢٦"))
+        self.assertEqual(detect_printed_page("نص\n٤٥ التاريخ للصف الثالث"), ("45", "٤٥"))
+        self.assertEqual(detect_printed_page("عام ١٨٨٣م"), (None, None))
+
+
+class CleanStructureChunkReportTests(unittest.TestCase):
+    def test_clean_preserves_dates_and_unclear_markers(self) -> None:
+        raw = (
+            "التاريخ للصف الثالث ٢٣\n\n"
+            "غادرت الحملة في ٢٧ / سبتمبر ١٨٨٣م\n"
+            "وتسكنه [غير واضح] قبيلتا الجوامعة.\n\n"
+            "[صورة]\n\n"
+            "التاريخ للصف الثالث [صورة] ٢٥"
+        )
+        cleaned = clean_page_text(raw, printed_page="25")
+        self.assertIn("٢٧ / سبتمبر ١٨٨٣م", cleaned)
+        self.assertIn("[غير واضح]", cleaned)
+        self.assertNotIn("[صورة]", cleaned)
+        self.assertNotIn("التاريخ للصف الثالث", cleaned)
+
+    def test_clean_keeps_wrapped_list_item_colon_together(self) -> None:
+        raw = (
+            "أسئلة :\n"
+            "١. اكتب كلمة (صواب) أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة\n"
+            "غير الصحيحة فيما يلي :\n"
+            "أ. بدأ تدخل بريطانيا في شئون السودان (   )"
+        )
+        cleaned = clean_page_text(raw)
+        self.assertIn(
+            "١. اكتب كلمة (صواب) أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة غير الصحيحة فيما يلي :",
+            cleaned,
+        )
+
+    def test_structure_classifies_exercise_and_text(self) -> None:
+        blocks = structure_pages([_page(33, "25", _LESSON5_TAIL), _page(34, "26", _LESSON6_START)])
+        kinds = {b.kind for b in blocks}
+        self.assertIn("exercise", kinds)
+        self.assertIn("text", kinds)
+
+    def test_chunk_respects_lesson_wall_and_marks_exercises_unretrievable(self) -> None:
+        structure = _structure(
+            [
+                ApprovedLesson("الوحدة الأولى", 5, "حملة هكس باشا", 25, 33),
+                ApprovedLesson("الوحدة الأولى", 6, "الثورة المهدية في شرق السودان", 26, 34),
+            ]
+        )
+        pages = [_page(33, "25", _LESSON5_TAIL), _page(34, "26", _LESSON6_START)]
+        chunks = chunk_pages_with_structure(pages, structure, target_min_words=80, target_max_words=200)
+
+        self.assertGreaterEqual(len(chunks), 3)
+        lesson6 = [c for c in chunks if c.lesson_number == 6]
+        self.assertTrue(lesson6)
+        for ch in lesson6:
+            self.assertGreaterEqual(ch.pdf_page_start, 34)
+            self.assertNotIn("دارفور", ch.content)
+
+        exercises = [c for c in chunks if c.kind == "exercise"]
+        self.assertTrue(exercises)
+        self.assertTrue(all(not c.retrievable for c in exercises))
+        self.assertTrue(all(c.lesson_number == 5 for c in exercises))
+
+        flagged_nums = find_date_number_chunks(chunks)
+        self.assertTrue(any("١٨٨٣م" in i.dates_found or "١٨٨٤م" in i.dates_found for i in flagged_nums))
+
+    def test_lessons_with_same_number_in_different_units_stay_separate(self) -> None:
+        # Lesson numbers restart in every unit; buckets must not merge them.
+        structure = _structure(
+            [
+                ApprovedLesson("الوحدة الأولى", 1, "الثورة المهدية", 6, 14),
+                ApprovedLesson("الوحدة الثانية", 1, "اتفاقية الحكم الثنائي", 58, 66),
+            ]
+        )
+        pages = [
+            _page(14, "6", " ".join(["قامت الثورة المهدية في السودان."] * 20)),
+            _page(66, "58", " ".join(["وُقعت اتفاقية الحكم الثنائي عام ١٨٩٩م."] * 20)),
+        ]
+        chunks = chunk_pages_with_structure(pages, structure, target_min_words=50, target_max_words=200)
+        unit1 = [c for c in chunks if c.unit == "الوحدة الأولى"]
+        unit2 = [c for c in chunks if c.unit == "الوحدة الثانية"]
+        self.assertTrue(unit1 and unit2)
+        self.assertTrue(all("اتفاقية" not in c.content for c in unit1))
+        self.assertTrue(all("المهدية" not in c.content for c in unit2))
+
+    def test_lesson_twelve_heading_does_not_match_lesson_two(self) -> None:
+        lesson2 = ApprovedLesson(None, 2, "عنوان", None, 10)
+        self.assertTrue(_matches_lesson_start("الدرس الثاني :", lesson2))
+        self.assertFalse(_matches_lesson_start("الدرس الثاني عشر :", lesson2))
+
+    def test_suspicious_detection_flags_unclear_and_short(self) -> None:
+        structure = _structure([ApprovedLesson(None, 1, "درس تجريبي", 23, 31)])
+        pages = [_page(31, "23", "نص قصير [غير واضح] جداً.")]
+        chunks = chunk_pages_with_structure(pages, structure)
+        suspicious = find_suspicious_chunks(chunks)
+        self.assertEqual(len(suspicious), 1)
+        joined_reasons = " ".join(suspicious[0].reasons)
+        self.assertIn("[غير واضح]", joined_reasons)
+        self.assertIn("very short", joined_reasons)
+
+
+_LESSON5_TAIL = (
+    "ضم دارفور يناير ١٨٨٤م:\n\n"
+    + " ".join(["نص تاريخي مهم عن دارفور عام ١٨٨٤م."] * 25)
+    + "\n\nأسئلة :\n\n١. اكتب كلمة صواب أو خطأ.\n\n٢. اشرح النتائج."
+)
+_LESSON6_START = (
+    "الدرس السادس :\n\n"
+    "الثورة المهدية في شرق السودان :\n\n"
+    + " ".join(["بدأ عثمان دقنة والشيخ الطاهر في أغسطس ١٨٨٣م."] * 25)
+)
+
+
+def _page(pdf_page: int, printed_page: str, text: str) -> CleanedPage:
+    return CleanedPage(
+        pdf_page=pdf_page,
+        printed_page=printed_page,
+        source="ocr",
+        ocr_model="test-model",
+        clean_text=text,
+        unclear_count=text.count("[غير واضح]"),
+        raw_chars=len(text),
+        clean_chars=len(text),
+    )
+
+
+def _structure(lessons: list[ApprovedLesson]) -> ApprovedStructure:
+    return ApprovedStructure(
+        subject_id="history",
+        book_slug="history-b1",
+        book_title="كتاب التاريخ",
+        pdf_offset=8,
+        first_lesson_pdf_page=min(l.pdf_start for l in lessons),
+        appendix_pdf_start=None,
+        lessons=sorted(lessons, key=lambda l: l.pdf_start),
+    )
+
+
+if __name__ == "__main__":
+    unittest.main()
