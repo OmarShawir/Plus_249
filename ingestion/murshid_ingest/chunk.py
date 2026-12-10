@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
@@ -681,6 +681,23 @@ def _chunk_non_lesson_paras(
     return chunks
 
 
+def _apply_structure_page_numbers(pages: list[CleanedPage], structure: ApprovedStructure) -> list[CleanedPage]:
+    """Label pages with printed = pdf - pdf_offset from the approved structure.
+
+    The offset was verified by a human for the whole book, while the per-page number read
+    from OCR text can be missing or wrong (a year or figure number picked up as the folio).
+    Pages before the offset (cover, TOC) keep whatever was detected.
+    """
+    if structure.pdf_offset <= 0:
+        return pages
+    return [
+        replace(page, printed_page=str(page.pdf_page - structure.pdf_offset))
+        if page.pdf_page > structure.pdf_offset
+        else page
+        for page in pages
+    ]
+
+
 def chunk_pages_with_structure(
     pages: list[CleanedPage],
     structure: ApprovedStructure,
@@ -689,6 +706,7 @@ def chunk_pages_with_structure(
     overlap_ratio: float = 0.12,
 ) -> list[TextChunk]:
     """Chunk cleaned pages using approved structure (hard lesson walls, section splits, size 300-600)."""
+    pages = _apply_structure_page_numbers(pages, structure)
     front_paras, lesson_paras, appendix_paras, unit_intro_paras = _assign_paragraphs_to_buckets(pages, structure)
     chunks: list[TextChunk] = []
 

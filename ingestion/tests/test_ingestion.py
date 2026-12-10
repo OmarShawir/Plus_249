@@ -281,5 +281,16 @@ def test_activity_block_releases_lesson_prose_glued_by_ocr():
     assert not _is_exercise_line("٢. " + long_prose, "أسئلة")
 
 
+def test_printed_pages_follow_approved_offset_not_ocr_guess():
+    from murshid_ingest.chunk import ApprovedLesson, _apply_structure_page_numbers
+
+    lesson = ApprovedLesson(
+        unit="الوحدة الأولى", lesson_number=1, title="الثورة", printed_start=6, pdf_start=14
+    )
+    pages = [_page(5, None, "غلاف"), _page(15, "6", "نص"), _page(23, "17", "نص")]
+    fixed = _apply_structure_page_numbers(pages, _structure([lesson]))
+    assert [p.printed_page for p in fixed] == [None, "7", "15"]
+
+
 if __name__ == "__main__":
     unittest.main()
