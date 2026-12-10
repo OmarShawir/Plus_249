@@ -509,6 +509,147 @@
   },
   {
     "id": "h39",
+    "question": "ما هي اتفاقية سايكس بيكو؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "عقدت عام 1916",
+      "تقسيم أملاك الدولة العثمانية بين المنتصرين",
+      "أعطت فرنسا جنوب الأناضول وسوريا والموصل",
+      "أعطت إنجلترا فلسطين والعراق حتى بغداد"
+    ],
+    "expected_pages": [
+      188
+    ]
+  },
+  {
+    "id": "h40",
+    "question": "من هو ثيودور هرتزل؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "يهودي نمسوي من أصل مجري",
+      "أول من بدأ الحركة الصهيونية كحركة سياسية",
+      "نشر كتاب الدولة اليهودية عام 1896"
+    ],
+    "expected_pages": [
+      227
+    ]
+  },
+  {
+    "id": "h41",
+    "question": "ما هو تصريح بلفور؟",
+    "type": "definition",
+    "should_refuse": false,
+    "expected_points": [
+      "صدر في 2 نوفمبر 1917",
+      "وجهه وزير خارجية بريطانيا بلفور إلى اللورد روتشيلد"
+    ],
+    "expected_pages": [
+      229,
+      230
+    ]
+  },
+  {
+    "id": "h42",
+    "question": "ما السمات العامة لحركات التحرر العربية؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "امتدت بين الحربين العالميتين 1918-1945",
+      "ارتبط ظهورها بانتشار التعليم الحديث"
+    ],
+    "expected_pages": [
+      192,
+      193
+    ]
+  },
+  {
+    "id": "h43",
+    "question": "ما نتائج ثورة 1919 في مصر؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "تصريح 28 فبراير 1922 بإلغاء الحماية",
+      "وضع دستور 1923 الذي أعاد الحياة النيابية"
+    ],
+    "expected_pages": [
+      195
+    ]
+  },
+  {
+    "id": "h44",
+    "question": "ما أهداف ثورة 23 يوليو 1952؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "القضاء على الاستعمار",
+      "القضاء على الإقطاع",
+      "القضاء على الاحتكار وسيطرة رأس المال",
+      "تكوين جيش وطني قوي",
+      "تحقيق العدالة الاجتماعية"
+    ],
+    "expected_pages": [
+      198
+    ]
+  },
+  {
+    "id": "h45",
+    "question": "ما هي الثورة السورية الكبرى عام 1925؟",
+    "type": "explanation",
+    "should_refuse": false,
+    "expected_points": [
+      "بدأت في جبل الدروز بقيادة سلطان باشا الأطرش",
+      "امتدت إلى حماة ودمشق",
+      "كادت أن تطرد الفرنسيين"
+    ],
+    "expected_pages": [
+      210
+    ]
+  },
+  {
+    "id": "h46",
+    "question": "لماذا يعد وعد بلفور مخالفاً للقانون الدولي؟",
+    "type": "problem",
+    "should_refuse": false,
+    "expected_points": [
+      "وعد من لا يملك لمن لا يستحق",
+      "فلسطين لم تكن خاضعة لبريطانيا",
+      "يتعارض مع وعود الحلفاء للعرب بدولة مستقلة"
+    ],
+    "expected_pages": [
+      230
+    ]
+  },
+  {
+    "id": "h47",
+    "question": "منو الزول اللي قاد المقاومة في الريف المغربي ضد الإسبان؟",
+    "type": "paraphrase",
+    "should_refuse": false,
+    "expected_points": [
+      "محمد عبد الكريم الخطابي",
+      "زعيم قبائل درياغل"
+    ],
+    "expected_pages": [
+      216
+    ]
+  },
+  {
+    "id": "h48",
+    "question": "القسام عمل شنو في فلسطين؟",
+    "type": "paraphrase",
+    "should_refuse": false,
+    "expected_points": [
+      "شكل جماعة سرية مسلحة لحرب العصابات",
+      "دعا للجهاد ضد الإنجليز واليهود",
+      "توجه إلى جبال جنين"
+    ],
+    "expected_pages": [
+      235
+    ]
+  },
+  {
+    "id": "h49",
     "question": "من هو مكتشف أمريكا؟",
     "type": "out_of_scope",
     "should_refuse": true,
@@ -516,7 +657,7 @@
     "expected_pages": []
   },
   {
-    "id": "h40",
+    "id": "h50",
     "question": "ما هي عاصمة اليابان؟",
     "type": "out_of_scope",
     "should_refuse": true,
@@ -524,7 +665,7 @@
     "expected_pages": []
   },
   {
-    "id": "h41",
+    "id": "h51",
     "question": "اشرح قانون نيوتن الثاني للحركة.",
     "type": "out_of_scope",
     "should_refuse": true,
@@ -532,7 +673,7 @@
     "expected_pages": []
   },
   {
-    "id": "h42",
+    "id": "h52",
     "question": "من فاز بكأس العالم 2022؟",
     "type": "out_of_scope",
     "should_refuse": true,
@@ -540,7 +681,7 @@
     "expected_pages": []
   },
   {
-    "id": "h43",
+    "id": "h53",
     "question": "اكتب لي قصيدة عن الخرطوم.",
     "type": "out_of_scope",
     "should_refuse": true,
@@ -548,7 +689,7 @@
     "expected_pages": []
   },
   {
-    "id": "h44",
+    "id": "h54",
     "question": "ما هو الناتج المحلي الإجمالي للسودان اليوم؟",
     "type": "out_of_scope",
     "should_refuse": true,
@@ -556,7 +697,7 @@
     "expected_pages": []
   },
   {
-    "id": "h45",
+    "id": "h55",
     "question": "من هو رئيس الولايات المتحدة الحالي؟",
     "type": "out_of_scope",
     "should_refuse": true,
@@ -564,7 +705,7 @@
     "expected_pages": []
   },
   {
-    "id": "h46",
+    "id": "h56",
     "question": "كيف أحل معادلة من الدرجة الثانية؟",
     "type": "out_of_scope",
     "should_refuse": true,
@@ -572,7 +713,7 @@
     "expected_pages": []
   },
   {
-    "id": "h47",
+    "id": "h57",
     "question": "ما هي أفضل طريقة لتعلم البرمجة؟",
     "type": "out_of_scope",
     "should_refuse": true,
@@ -580,7 +721,7 @@
     "expected_pages": []
   },
   {
-    "id": "h48",
+    "id": "h58",
     "question": "ما هي أفضل جامعة في العالم؟",
     "type": "out_of_scope",
     "should_refuse": true,
@@ -588,7 +729,7 @@
     "expected_pages": []
   },
   {
-    "id": "h49",
+    "id": "h59",
     "question": "متى وقعت اتفاقية مياه النيل وما علاقتها بمشروع الجزيرة؟",
     "type": "explanation",
     "should_refuse": false,
