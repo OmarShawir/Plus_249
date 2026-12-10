@@ -39,7 +39,7 @@ decisions.md
 # Murshid ingestion, eval, and data artifacts
 ingestion/data/
 ingestion/.venv/
-ingestion/__pycache__/
+__pycache__/
 *.pyc
 eval/reports/
 *.pdf
