@@ -27,6 +27,34 @@ class QuotaExhaustedError(RuntimeError):
     """Raised when Gemini OCR hits 429 / quota exhaustion after retries."""
 
 
+class OcrBlockedError(RuntimeError):
+    """Raised when Gemini refuses to transcribe a page (e.g. RECITATION, SAFETY).
+
+    Retrying gives the same result, so the caller should skip the page.
+    """
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(f"Gemini blocked the transcription (finish_reason={reason}).")
+        self.reason = reason
+
+
+_BLOCKING_FINISH_REASONS = {"RECITATION", "SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII"}
+
+
+def blocked_reason(response: object) -> str | None:
+    """Return the block reason when Gemini declined to answer, else None."""
+    feedback = getattr(response, "prompt_feedback", None)
+    block = getattr(feedback, "block_reason", None) if feedback is not None else None
+    if block:
+        return str(getattr(block, "name", block))
+    for cand in getattr(response, "candidates", None) or []:
+        reason = getattr(cand, "finish_reason", None)
+        name = str(getattr(reason, "name", reason or ""))
+        if name in _BLOCKING_FINISH_REASONS:
+            return name
+    return None
+
+
 def _extract_retry_after_seconds(exc: Exception) -> float | None:
     resp = getattr(exc, "response", None)
     headers = getattr(resp, "headers", None)
@@ -106,8 +134,13 @@ def transcribe_page_image(
             )
             text = (getattr(response, "text", None) or "").strip()
             if not text:
+                reason = blocked_reason(response)
+                if reason:
+                    raise OcrBlockedError(reason)
                 raise RuntimeError("Gemini returned an empty transcription.")
             return text
+        except OcrBlockedError:
+            raise
         except Exception as exc:
             last_exc = exc
             quota_err = is_quota_or_rate_error(exc)

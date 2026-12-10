@@ -15,6 +15,7 @@ from .ocr import (
     IMAGE_MARKER,
     MAP_MARKER,
     UNCLEAR_MARKER,
+    OcrBlockedError,
     QuotaExhaustedError,
     create_gemini_client,
     transcribe_page_image,
@@ -217,6 +218,7 @@ def extract_book(
     ocr_count = 0
     native_count = 0
     quota_exhausted = False
+    blocked_pages: dict[int, str] = {}
     next_pending_page: int | None = None
     used_ocr_model: str | None = None
 
@@ -295,6 +297,13 @@ def extract_book(
                         f"Stopped before page {page_num} ({exc})."
                     )
                     break
+                except OcrBlockedError as exc:
+                    blocked_pages[page_num] = exc.reason
+                    print(
+                        f"[extract] page {page_num}/{total_pdf_pages}: SKIPPED — {exc} "
+                        f"Transcribe it by hand into {page_json_path.name} if it matters."
+                    )
+                    continue
 
                 source = "ocr"
                 ocr_model = ocr_settings.vision_model
@@ -349,6 +358,7 @@ def extract_book(
         "ocr_model": used_ocr_model,
         "quota_exhausted": quota_exhausted,
         "next_pending_page": next_pending_page,
+        "blocked_pages": {str(k): v for k, v in sorted(blocked_pages.items())},
         "updated_at": datetime.now(timezone.utc).isoformat(),
     }
     _write_json_atomic(manifest_path, manifest)

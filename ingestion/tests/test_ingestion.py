@@ -233,5 +233,29 @@ def _structure(lessons: list[ApprovedLesson], units: tuple = ()) -> ApprovedStru
     )
 
 
+def test_blocked_reason_detects_recitation_and_prompt_block():
+    from types import SimpleNamespace
+
+    from murshid_ingest.ocr import blocked_reason
+
+    recitation = SimpleNamespace(
+        prompt_feedback=None,
+        candidates=[SimpleNamespace(finish_reason=SimpleNamespace(name="RECITATION"))],
+    )
+    assert blocked_reason(recitation) == "RECITATION"
+
+    prompt_blocked = SimpleNamespace(
+        prompt_feedback=SimpleNamespace(block_reason=SimpleNamespace(name="SAFETY")),
+        candidates=[],
+    )
+    assert blocked_reason(prompt_blocked) == "SAFETY"
+
+    normal_stop = SimpleNamespace(
+        prompt_feedback=None,
+        candidates=[SimpleNamespace(finish_reason=SimpleNamespace(name="STOP"))],
+    )
+    assert blocked_reason(normal_stop) is None
+
+
 if __name__ == "__main__":
     unittest.main()
