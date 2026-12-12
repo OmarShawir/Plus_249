@@ -312,5 +312,13 @@ def test_split_section_chunks_cite_the_pages_they_cover():
     assert text_chunks[1].pdf_page_start < 38
 
 
+def test_list_introducer_is_not_a_section_heading():
+    from murshid_ingest.chunk import _is_section_heading
+
+    assert _is_section_heading("تهدف إلى الآتي :") is None
+    assert _is_section_heading("وتضمن الكتاب الأبيض المقترحات التالية :") is None
+    assert _is_section_heading("سياسة إخلاء السودان :") == "سياسة إخلاء السودان"
+
+
 if __name__ == "__main__":
     unittest.main()

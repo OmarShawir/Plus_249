@@ -52,6 +52,7 @@ _EXERCISE_ITEM_START_RE = re.compile(
 _ORDINAL_BULLET_RE = re.compile(
     r"^(?:أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|سابعاً|ثامناً|تاسعاً|عاشراً)\s*[:：]?$"
 )
+_LIST_INTRO_RE = re.compile(r"(?:الآتي|الآتية|الاتي|الاتية|يلي|التالي|التالية|كالآتي|كالتالي)\s*[:：]?\s*$")
 _CAPTION_RE = re.compile(r"^(?:خريطة\s+رقم|صورة\s+رقم|شكل\s+رقم|جدول\s+رقم)\b")
 _DEFINITION_RE = re.compile(
     r"^(?:تعريف(?:\s+[^:]{1,40})?\s*:|المقصود\s+بـ|يُعرّف|تُعرّف|مفهوم\s+[^:]{1,40}\s*:)"
@@ -320,6 +321,10 @@ def _is_section_heading(para: str) -> str | None:
         return None
     words = stripped.split()
     if len(words) > 8:
+        return None
+    # "تهدف إلى الآتي :" / "وهي كما يلي :" introduce a list, often the tail of a sentence
+    # OCR split off the previous paragraph; treating them as headings orphans the list.
+    if _LIST_INTRO_RE.search(stripped):
         return None
     if stripped.endswith(":"):
         return _clean_heading_label(stripped)
