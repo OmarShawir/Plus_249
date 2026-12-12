@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { isMurshidEnabled } from '@/lib/ai/config';
+import { logEvent, safeErrorMessage } from '@/lib/ai/log';
 import { buildRateLimitKey, checkRateLimit, extractClientIp } from '@/lib/ai/rate-limit';
 import { getRuntime, type MurshidRuntime } from '@/lib/ai/runtime';
 import { isMurshidSubject } from '@/lib/ai/subjects';
@@ -25,7 +26,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     rt = getRuntime();
   } catch (err) {
-    console.error(`[murshid] ${err instanceof Error ? err.message : 'invalid configuration'}`);
+    logEvent('error', 'config.invalid', { error: safeErrorMessage(err) });
     return json(503, { error: 'UNAVAILABLE' });
   }
 
@@ -36,6 +37,7 @@ export async function POST(request: Request): Promise<Response> {
     citations: z.array(z.unknown()).max(20).default([]),
     note: z.string().trim().max(MAX_NOTE_CHARS).optional(),
     deviceId: z.string().trim().regex(/^[A-Za-z0-9-]{8,64}$/),
+    requestId: z.string().uuid().optional(),
   });
 
   let raw: unknown;
@@ -64,9 +66,11 @@ export async function POST(request: Request): Promise<Response> {
       question: body.question,
       answer: { text: body.answer, citations: body.citations },
       note: body.note || undefined,
+      requestId: body.requestId,
     });
+    logEvent('info', 'feedback.received', { requestId: body.requestId, subjectId: body.subjectId });
   } catch (err) {
-    console.warn(`[murshid] feedback failed: ${err instanceof Error ? err.message : 'unknown'}`);
+    logEvent('warn', 'feedback.failed', { requestId: body.requestId, error: safeErrorMessage(err) });
     return json(503, { error: 'UNAVAILABLE' });
   }
 

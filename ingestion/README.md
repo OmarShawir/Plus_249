@@ -70,7 +70,7 @@ Full ingestion (embeds with disk cache and loads a new active version to Supabas
 python -m murshid_ingest.cli all --subject history
 ```
 
-> **Before the first non-dry-run `load`:** run every migration in `supabase/migrations/` (`0001` → `0006`). `load` uses the `activate_book_version` function from `0004` to switch versions in a single transaction. `0006` grants the service role access to the tables and functions; new or restored Supabase projects need it.
+> **Before the first non-dry-run `load`:** run every migration in `supabase/migrations/` (`0001` → `0007`). `load` uses the `activate_book_version` function from `0004` to switch versions in a single transaction. `0006` grants the service role access to the tables and functions; new or restored Supabase projects need it. `0007` adds request ids and the dashboard views (`murshid_daily`, `murshid_errors_daily`, `murshid_refusals_daily`, `murshid_feedback_detail`, `murshid_top_cached`).
 
 ## Resumability & Troubleshooting
 

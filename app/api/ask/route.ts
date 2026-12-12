@@ -1,6 +1,8 @@
+import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { AskError, startAsk, type AskEvent } from '@/lib/ai/ask.service';
 import { isMurshidEnabled } from '@/lib/ai/config';
+import { logEvent, safeErrorMessage } from '@/lib/ai/log';
 import { extractClientIp } from '@/lib/ai/rate-limit';
 import { getRuntime, type MurshidRuntime } from '@/lib/ai/runtime';
 import { isMurshidSubject } from '@/lib/ai/subjects';
@@ -10,10 +12,20 @@ export const dynamic = 'force-dynamic';
 
 const BASE_HEADERS = { 'Cache-Control': 'no-store' } as const;
 
-function jsonError(status: number, code: string, extraHeaders: Record<string, string> = {}) {
+function jsonError(
+  status: number,
+  code: string,
+  requestId: string,
+  extraHeaders: Record<string, string> = {}
+) {
   return new Response(JSON.stringify({ error: code }), {
     status,
-    headers: { ...BASE_HEADERS, 'Content-Type': 'application/json; charset=utf-8', ...extraHeaders },
+    headers: {
+      ...BASE_HEADERS,
+      'Content-Type': 'application/json; charset=utf-8',
+      'X-Request-Id': requestId,
+      ...extraHeaders,
+    },
   });
 }
 
@@ -29,8 +41,9 @@ function buildBodySchema(maxQuestionChars: number) {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  const requestId = randomUUID();
   if (!isMurshidEnabled()) {
-    return jsonError(503, 'DISABLED');
+    return jsonError(503, 'DISABLED', requestId);
   }
 
   let rt: MurshidRuntime;
@@ -38,19 +51,19 @@ export async function POST(request: Request): Promise<Response> {
     rt = getRuntime();
   } catch (err) {
     // Config errors never include secret values (see lib/ai/config.ts).
-    console.error(`[murshid] ${err instanceof Error ? err.message : 'invalid configuration'}`);
-    return jsonError(503, 'UNAVAILABLE');
+    logEvent('error', 'config.invalid', { requestId, error: safeErrorMessage(err) });
+    return jsonError(503, 'UNAVAILABLE', requestId);
   }
 
   let raw: unknown;
   try {
     raw = await request.json();
   } catch {
-    return jsonError(400, 'INVALID_INPUT');
+    return jsonError(400, 'INVALID_INPUT', requestId);
   }
   const parsed = buildBodySchema(rt.config.rateLimit.maxQuestionChars).safeParse(raw);
   if (!parsed.success || !isMurshidSubject(parsed.data.subjectId)) {
-    return jsonError(400, 'INVALID_INPUT');
+    return jsonError(400, 'INVALID_INPUT', requestId);
   }
 
   let events: AsyncIterable<AskEvent>;
@@ -61,6 +74,7 @@ export async function POST(request: Request): Promise<Response> {
         question: parsed.data.question,
         deviceId: parsed.data.deviceId,
         ip: extractClientIp(request.headers),
+        requestId,
         signal: request.signal,
       },
       rt.deps
@@ -68,13 +82,16 @@ export async function POST(request: Request): Promise<Response> {
   } catch (err) {
     if (err instanceof AskError) {
       if (err.code === 'RATE_LIMITED') {
-        return jsonError(429, err.code, { 'Retry-After': String(err.retryAfterSeconds ?? 60) });
+        return jsonError(429, err.code, requestId, { 'Retry-After': String(err.retryAfterSeconds ?? 60) });
       }
-      console.warn(`[murshid] ask failed before streaming (${err.code}): ${err.message}`);
-      return jsonError(err.code === 'INVALID_INPUT' ? 400 : 503, err.code);
+      logEvent('warn', 'ask.failed_early', { requestId, errorCode: err.code, error: safeErrorMessage(err) });
+      if (err.code === 'BUSY') {
+        return jsonError(503, err.code, requestId, { 'Retry-After': String(err.retryAfterSeconds ?? 30) });
+      }
+      return jsonError(err.code === 'INVALID_INPUT' ? 400 : 503, err.code, requestId);
     }
-    console.error(`[murshid] unexpected error: ${err instanceof Error ? err.message : 'unknown'}`);
-    return jsonError(503, 'UNAVAILABLE');
+    logEvent('error', 'ask.unexpected', { requestId, error: safeErrorMessage(err) });
+    return jsonError(503, 'UNAVAILABLE', requestId);
   }
 
   const encoder = new TextEncoder();
@@ -89,7 +106,7 @@ export async function POST(request: Request): Promise<Response> {
         }
         controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`));
       } catch (err) {
-        console.error(`[murshid] stream error: ${err instanceof Error ? err.message : 'unknown'}`);
+        logEvent('error', 'ask.stream_error', { requestId, error: safeErrorMessage(err) });
         controller.enqueue(encoder.encode(`${JSON.stringify({ t: 'error', code: 'UNAVAILABLE' })}\n`));
         controller.close();
       }
@@ -105,6 +122,7 @@ export async function POST(request: Request): Promise<Response> {
       ...BASE_HEADERS,
       'Content-Type': 'application/x-ndjson; charset=utf-8',
       'X-Accel-Buffering': 'no',
+      'X-Request-Id': requestId,
     },
   });
 }

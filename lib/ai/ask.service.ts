@@ -4,10 +4,14 @@ import type { VectorStore } from '@/lib/ai/adapters/vectorstore/types';
 import { shouldCache, type QaCacheStore } from '@/lib/ai/cache';
 import { buildCitations, isRefusalAnswer, validMarkers } from '@/lib/ai/citations';
 import { normalizeArabic } from '@/lib/ai/normalize-ar';
-import { REFUSAL_SENTENCE, SYSTEM_PROMPT_V1, buildUserMessage } from '@/lib/ai/prompts/v1';
+import { retrievalQuery } from '@/lib/ai/query';
+import { getPrompt } from '@/lib/ai/prompts';
+import { REFUSAL_SENTENCE } from '@/lib/ai/prompts/v1';
 import { buildRateLimitKey, checkRateLimit, type RateLimitStore } from '@/lib/ai/rate-limit';
 import type { Citation, RetrievedChunk } from '@/lib/ai/types';
-import { logUsage, type RefusalKind, type UsageLogStore } from '@/lib/ai/usage-log';
+import { isUpstreamError } from '@/lib/ai/upstream';
+import { logEvent, safeErrorMessage } from '@/lib/ai/log';
+import { logUsage, type RefusalKind, type UsageLogRow, type UsageLogStore } from '@/lib/ai/usage-log';
 
 export type AskErrorCode =
   | 'INVALID_INPUT'
@@ -15,7 +19,9 @@ export type AskErrorCode =
   | 'UPSTREAM_LLM'
   | 'UPSTREAM_DB'
   | 'TIMEOUT'
-  | 'UNAVAILABLE';
+  | 'UNAVAILABLE'
+  /** The AI provider is rate limited, out of quota or down; retry after a while. */
+  | 'BUSY';
 
 /** Error raised before streaming starts; the route maps it to an HTTP status. */
 export class AskError extends Error {
@@ -39,7 +45,7 @@ export type AskEvent =
       /** Answer had no valid citation marker (client shows a subtle note). */
       noCitation?: boolean;
     }
-  | { t: 'error'; code: AskErrorCode };
+  | { t: 'error'; code: AskErrorCode; retryAfter?: number };
 
 export interface AskServiceConfig {
   topN: number;
@@ -73,12 +79,14 @@ export interface AskInput {
   question: string;
   deviceId: string;
   ip: string;
+  /** Correlates usage_log, feedback and server logs for one request. */
+  requestId?: string;
   signal?: AbortSignal;
   /** Optional observer for evaluation and debugging; never affects the answer. */
   onRetrieved?: (info: { chunks: RetrievedChunk[]; refusedByGuard: boolean }) => void;
 }
 
-export const DEFAULT_KEYWORD_COVERAGE_THRESHOLD = 0.6;
+export const DEFAULT_KEYWORD_COVERAGE_THRESHOLD = 0.7;
 export const DEFAULT_LLM_TIMEOUT_MS = 30_000;
 
 /**
@@ -113,11 +121,34 @@ export async function startAsk(input: AskInput, deps: AskDeps): Promise<AsyncIte
   const { config } = deps;
   const now = deps.now ?? Date.now;
   const startedAt = now();
-  const baseLog = { subjectId: input.subjectId, promptVersion: config.promptVersion };
+  const baseLog = {
+    subjectId: input.subjectId,
+    promptVersion: config.promptVersion,
+    requestId: input.requestId,
+  };
   const latency = () => Math.max(0, Math.round(now() - startedAt));
 
+  /** Persist the usage row and emit one structured summary line (no question text). */
+  const record = (row: UsageLogRow): void => {
+    logUsage(deps.usageLog, row);
+    logEvent(row.errorCode && row.errorCode !== 'no_citation' ? 'warn' : 'info', 'ask.complete', {
+      requestId: row.requestId,
+      subjectId: row.subjectId,
+      promptVersion: row.promptVersion,
+      model: row.model,
+      cacheHit: row.cacheHit,
+      refused: row.refused,
+      refusalKind: row.refusalKind,
+      topSimilarity: row.topSimilarity === undefined ? undefined : Number(row.topSimilarity.toFixed(3)),
+      latencyMs: row.latencyMs,
+      tokensIn: row.tokensIn,
+      tokensOut: row.tokensOut,
+      errorCode: row.errorCode,
+    });
+  };
+
   const failEarly = (code: AskErrorCode, message: string, retryAfterSeconds?: number): never => {
-    logUsage(deps.usageLog, {
+    record({
       ...baseLog,
       cacheHit: false,
       refused: false,
@@ -154,7 +185,7 @@ export async function startAsk(input: AskInput, deps: AskDeps): Promise<AsyncIte
     try {
       const hit = await deps.cache.get(cacheKey);
       if (hit) {
-        logUsage(deps.usageLog, {
+        record({
           ...baseLog,
           cacheHit: true,
           refused: false,
@@ -166,17 +197,30 @@ export async function startAsk(input: AskInput, deps: AskDeps): Promise<AsyncIte
         })();
       }
     } catch (err) {
-      console.warn(`[murshid] cache read failed: ${errorMessage(err)}`);
+      logEvent('warn', 'cache.read_failed', { requestId: input.requestId, error: safeErrorMessage(err) });
     }
   }
 
-  // 4–5. Embed + hybrid search.
+  // Search uses the question without fill-in instructions or blanks; the model sees the original.
+  const searchText = retrievalQuery(input.question);
+
+  // 4. Embed the question (AI provider).
+  let queryEmbedding: number[];
+  try {
+    queryEmbedding = await deps.embeddings.embedQuery(searchText);
+  } catch (err) {
+    if (isUpstreamError(err)) {
+      return failEarly('BUSY', `embeddings ${err.kind}: ${err.message}`, err.retryAfterSeconds);
+    }
+    return failEarly('UPSTREAM_LLM', `embedding failed: ${errorMessage(err)}`);
+  }
+
+  // 5. Hybrid search (database).
   let chunks: RetrievedChunk[];
   try {
-    const queryEmbedding = await deps.embeddings.embedQuery(input.question);
     chunks = await deps.store.hybridSearch({
       subjectId: input.subjectId,
-      queryTextNorm: questionNorm,
+      queryTextNorm: normalizeArabic(searchText),
       queryEmbedding,
       candidates: config.candidates,
       limit: config.topN,
@@ -194,7 +238,7 @@ export async function startAsk(input: AskInput, deps: AskDeps): Promise<AsyncIte
   );
   input.onRetrieved?.({ chunks, refusedByGuard });
   if (refusedByGuard) {
-    logUsage(deps.usageLog, {
+    record({
       ...baseLog,
       cacheHit: false,
       refused: true,
@@ -219,11 +263,13 @@ export async function startAsk(input: AskInput, deps: AskDeps): Promise<AsyncIte
     let tokensIn: number | undefined;
     let tokensOut: number | undefined;
     let errorCode: AskErrorCode | undefined;
+    let retryAfter: number | undefined;
 
     try {
+      const prompt = getPrompt(config.promptVersion);
       const stream = deps.llm.generate({
-        system: SYSTEM_PROMPT_V1,
-        user: buildUserMessage(input.question, chunks),
+        system: prompt.system,
+        user: prompt.buildUserMessage(input.question, chunks),
         maxOutputTokens: config.maxOutputTokens,
         temperature: config.temperature,
         signal: controller.signal,
@@ -241,15 +287,25 @@ export async function startAsk(input: AskInput, deps: AskDeps): Promise<AsyncIte
         errorCode = 'TIMEOUT';
       }
     } catch (err) {
-      errorCode = controller.signal.aborted || isAbortError(err) ? 'TIMEOUT' : 'UPSTREAM_LLM';
-      console.warn(`[murshid] llm stream failed (${errorCode}): ${errorMessage(err)}`);
+      if (isUpstreamError(err)) {
+        errorCode = 'BUSY';
+        retryAfter = err.retryAfterSeconds;
+      } else {
+        errorCode = controller.signal.aborted || isAbortError(err) ? 'TIMEOUT' : 'UPSTREAM_LLM';
+      }
+      logEvent('warn', 'llm.failed', {
+        requestId: input.requestId,
+        errorCode,
+        upstreamKind: isUpstreamError(err) ? err.kind : undefined,
+        error: safeErrorMessage(err),
+      });
     } finally {
       clearTimeout(timeout);
       input.signal?.removeEventListener('abort', onClientAbort);
     }
 
     if (errorCode) {
-      logUsage(deps.usageLog, {
+      record({
         ...baseLog,
         cacheHit: false,
         refused: false,
@@ -260,7 +316,7 @@ export async function startAsk(input: AskInput, deps: AskDeps): Promise<AsyncIte
         topSimilarity,
         errorCode,
       });
-      yield { t: 'error', code: errorCode };
+      yield { t: 'error', code: errorCode, ...(retryAfter ? { retryAfter } : {}) };
       return;
     }
 
@@ -272,7 +328,7 @@ export async function startAsk(input: AskInput, deps: AskDeps): Promise<AsyncIte
         citations = buildCitations(text, chunks, books);
       } catch (err) {
         // Citations still come from the retrieved chunks; only book titles are missing.
-        console.warn(`[murshid] getBooks failed: ${errorMessage(err)}`);
+        logEvent('warn', 'books.lookup_failed', { requestId: input.requestId, error: safeErrorMessage(err) });
         citations = buildCitations(text, chunks, {});
       }
     }
@@ -289,11 +345,11 @@ export async function startAsk(input: AskInput, deps: AskDeps): Promise<AsyncIte
       citations.every((c) => c.bookTitle)
     ) {
       deps.cache.put(cacheKey, { text, citations }, deps.llm.model).catch((err: unknown) => {
-        console.warn(`[murshid] cache write failed: ${errorMessage(err)}`);
+        logEvent('warn', 'cache.write_failed', { requestId: input.requestId, error: safeErrorMessage(err) });
       });
     }
 
-    logUsage(deps.usageLog, {
+    record({
       ...baseLog,
       cacheHit: false,
       refused,

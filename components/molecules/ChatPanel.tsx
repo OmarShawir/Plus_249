@@ -11,6 +11,7 @@ import {
   Square,
 } from "lucide-react";
 import CitationChip from "@/components/atoms/CitationChip";
+import MurshidPrivacyNote from "@/components/atoms/MurshidPrivacyNote";
 import { toBlocks, type InlinePart } from "@/lib/ai/answer-format";
 import {
   MURSHID_DEVICE_ID_KEY,
@@ -36,12 +37,14 @@ interface Exchange {
   noCitation?: boolean;
   cached?: boolean;
   feedback: FeedbackState;
+  /** X-Request-Id of the answer, sent with feedback so it can be traced. */
+  requestId?: string;
 }
 
 type StreamEvent =
   | { t: "delta"; v: string }
   | { t: "done"; refused: boolean; citations: Citation[]; cached: boolean; noCitation?: boolean }
-  | { t: "error"; code: string };
+  | { t: "error"; code: string; retryAfter?: number };
 
 function getDeviceId(): string {
   const fallback = () =>
@@ -73,6 +76,10 @@ function errorText(code: string, retryAfter?: number): string {
       return retryAfter
         ? `وصلت إلى الحد المسموح من الأسئلة. حاول مرة أخرى بعد ${formatRetry(retryAfter)}.`
         : "وصلت إلى الحد المسموح من الأسئلة. حاول لاحقاً.";
+    case "BUSY":
+      return retryAfter && retryAfter < 3600
+        ? `المرشد مشغول حالياً بسبب كثرة الطلبات. حاول مرة أخرى بعد ${formatRetry(retryAfter)}.`
+        : "المرشد غير متاح مؤقتاً بسبب كثرة الطلبات. حاول لاحقاً، وباقي الموقع يعمل كالمعتاد.";
     case "TIMEOUT":
       return "استغرق الرد وقتاً أطول من المتوقع. حاول مرة أخرى.";
     case "NETWORK":
@@ -195,6 +202,9 @@ export default function ChatPanel({
           signal: controller.signal,
         });
 
+        const requestId = res.headers.get("X-Request-Id") ?? undefined;
+        if (requestId) update(id, { requestId });
+
         if (!res.ok || !res.body) {
           let code = "UNAVAILABLE";
           try {
@@ -225,7 +235,7 @@ export default function ChatPanel({
             });
           } else if (event.t === "error") {
             finished = true;
-            update(id, { status: "error", errorMessage: errorText(event.code) });
+            update(id, { status: "error", errorMessage: errorText(event.code, event.retryAfter) });
           }
         };
 
@@ -287,6 +297,7 @@ export default function ChatPanel({
             citations: exchange.citations,
             note: note.trim() || undefined,
             deviceId: getDeviceId(),
+            requestId: exchange.requestId,
           }),
         });
         update(exchange.id, { feedback: res.ok ? "sent" : "failed" });
@@ -398,9 +409,12 @@ export default function ChatPanel({
             </button>
           )}
         </div>
-        <div className="mt-2 flex items-center justify-between gap-2 text-[0.7rem]" style={{ color: "var(--text-muted)" }}>
-          <span>{MURSHID_DISCLAIMER}</span>
-          <span aria-hidden>
+        <div className="mt-2 flex items-start justify-between gap-2 text-[0.7rem]" style={{ color: "var(--text-muted)" }}>
+          <div className="min-w-0 flex-1">
+            <span>{MURSHID_DISCLAIMER}</span>{" "}
+            <MurshidPrivacyNote />
+          </div>
+          <span aria-hidden className="shrink-0">
             {question.length}/{MURSHID_MAX_QUESTION_CHARS}
           </span>
         </div>

@@ -1,3 +1,4 @@
+import { logEvent, safeErrorMessage } from '@/lib/ai/log';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { CacheKey, CachedAnswer, QaCacheStore } from '@/lib/ai/cache';
 import type { FeedbackRow, FeedbackStore } from '@/lib/ai/feedback';
@@ -64,7 +65,7 @@ export class SupabaseQaCacheStore implements QaCacheStore {
       .update({ hits: row.hits + 1 })
       .eq('id', row.id)
       .then(({ error: updError }) => {
-        if (updError) console.warn(`[murshid] qa_cache hit update failed: ${updError.message}`);
+        if (updError) logEvent('warn', 'cache.hit_update_failed', { error: safeErrorMessage(updError.message) });
       });
     return row.answer;
   }
@@ -100,6 +101,8 @@ export class SupabaseUsageLogStore implements UsageLogStore {
       latency_ms: row.latencyMs,
       top_similarity: row.topSimilarity ?? null,
       error_code: row.errorCode ?? null,
+      // Only sent when set, so scripts work before 0007_observability.sql adds the column.
+      ...(row.requestId ? { request_id: row.requestId } : {}),
     });
     if (error) throw new Error(`Supabase usage_log insert failed: ${error.message}`);
   }
@@ -114,6 +117,7 @@ export class SupabaseFeedbackStore implements FeedbackStore {
       question: row.question,
       answer: row.answer,
       note: row.note ?? null,
+      ...(row.requestId ? { request_id: row.requestId } : {}),
     });
     if (error) throw new Error(`Supabase feedback insert failed: ${error.message}`);
   }

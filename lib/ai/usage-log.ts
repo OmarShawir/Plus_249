@@ -1,3 +1,5 @@
+import { logEvent, safeErrorMessage } from '@/lib/ai/log';
+
 export type RefusalKind = 'low_similarity' | 'model_declined';
 
 export interface UsageLogRow {
@@ -12,6 +14,8 @@ export interface UsageLogRow {
   latencyMs: number;
   topSimilarity?: number;
   errorCode?: string;
+  /** Request correlation id (also in server logs and feedback). */
+  requestId?: string;
 }
 
 /** `usage_log` storage (Supabase in production, a fake in tests). */
@@ -25,7 +29,6 @@ export interface UsageLogStore {
  */
 export function logUsage(store: UsageLogStore, row: UsageLogRow): void {
   store.insert(row).catch((err: unknown) => {
-    const message = err instanceof Error ? err.message : 'unknown error';
-    console.warn(`[murshid] usage_log insert failed: ${message}`);
+    logEvent('warn', 'usage_log.insert_failed', { requestId: row.requestId, error: safeErrorMessage(err) });
   });
 }

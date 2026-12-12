@@ -9,6 +9,7 @@ import {
 import type { CacheKey, CachedAnswer } from '@/lib/ai/cache';
 import { REFUSAL_SENTENCE } from '@/lib/ai/prompts/v1';
 import type { RetrievedChunk } from '@/lib/ai/types';
+import { UpstreamError } from '@/lib/ai/upstream';
 import type { UsageLogRow } from '@/lib/ai/usage-log';
 
 function chunk(id: number, similarity: number, extra: Partial<RetrievedChunk> = {}): RetrievedChunk {
@@ -29,6 +30,7 @@ interface FakeOptions {
   answer?: string[];
   llmError?: Error;
   searchError?: Error;
+  embedError?: Error;
   limiter?: { allowed: boolean; minuteCount: number; dayCount: number } | Error;
   cached?: CachedAnswer;
 }
@@ -50,7 +52,14 @@ function makeDeps(opts: FakeOptions = {}) {
         yield { type: 'done' as const };
       },
     },
-    embeddings: { model: 'fake-embed', dimensions: 3, embedQuery: async () => [0.1, 0.2, 0.3] },
+    embeddings: {
+      model: 'fake-embed',
+      dimensions: 3,
+      embedQuery: async () => {
+        if (opts.embedError) throw opts.embedError;
+        return [0.1, 0.2, 0.3];
+      },
+    },
     store: {
       hybridSearch: async () => {
         if (opts.searchError) throw opts.searchError;
@@ -216,5 +225,23 @@ describe('startAsk', () => {
     const final = done(await collect(await startAsk(input, f.deps)));
     expect(final.refused).toBe(false);
     expect(final.citations.length).toBeGreaterThan(0);
+  });
+
+  it('maps a provider rate limit while embedding to BUSY with retry-after', async () => {
+    const f = makeDeps({ embedError: new UpstreamError('rate_limit', 'gemini', 'rate limited', 20) });
+    await expect(startAsk(input, f.deps)).rejects.toMatchObject({ code: 'BUSY', retryAfterSeconds: 20 });
+    expect(f.llmCalls()).toBe(0);
+  });
+
+  it('maps any other embedding failure to UPSTREAM_LLM, not UPSTREAM_DB', async () => {
+    const f = makeDeps({ embedError: new Error('bad response') });
+    await expect(startAsk(input, f.deps)).rejects.toMatchObject({ code: 'UPSTREAM_LLM' });
+  });
+
+  it('emits BUSY with retryAfter when the LLM is out of quota', async () => {
+    const f = makeDeps({ llmError: new UpstreamError('quota', 'gemini', 'daily quota exhausted', 3600) });
+    const events = await collect(await startAsk(input, f.deps));
+    expect(events).toEqual([{ t: 'error', code: 'BUSY', retryAfter: 3600 }]);
+    expect(f.logs[0]).toMatchObject({ errorCode: 'BUSY' });
   });
 });
