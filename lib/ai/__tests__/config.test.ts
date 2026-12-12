@@ -53,6 +53,14 @@ describe('parseMurshidConfig', () => {
     ).toThrow(/GEMINI_API_KEY.*EMBED_MODEL.*SUPABASE_URL/);
   });
 
+  it('defaults to prompt v2 and rejects unknown prompt versions', () => {
+    const { PROMPT_VERSION: _omit, ...withoutVersion } = validEnabledEnv;
+    expect(parseMurshidConfig(withoutVersion).promptVersion).toBe('v2');
+    expect(() => parseMurshidConfig({ ...validEnabledEnv, PROMPT_VERSION: 'v9' })).toThrow(
+      /PROMPT_VERSION must be one of: v1, v2/
+    );
+  });
+
   it('rejects invalid numeric values', () => {
     expect(() =>
       parseMurshidConfig({

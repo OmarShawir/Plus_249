@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DEFAULT_PROMPT_VERSION, PROMPT_VERSIONS } from '@/lib/ai/prompts';
 
 export type EnvSource = Record<string, string | undefined>;
 
@@ -93,14 +94,18 @@ const rawEnvSchema = z.object({
   RETRIEVAL_TOP_N: positiveIntFromEnv('RETRIEVAL_TOP_N', 6),
   RETRIEVAL_CANDIDATES: positiveIntFromEnv('RETRIEVAL_CANDIDATES', 20),
   SIMILARITY_THRESHOLD: numberInRangeFromEnv('SIMILARITY_THRESHOLD', 0.55, 0, 1),
-  KEYWORD_COVERAGE_THRESHOLD: numberInRangeFromEnv('KEYWORD_COVERAGE_THRESHOLD', 0.6, 0, 1),
+  KEYWORD_COVERAGE_THRESHOLD: numberInRangeFromEnv('KEYWORD_COVERAGE_THRESHOLD', 0.7, 0, 1),
 
   RL_PER_MINUTE: positiveIntFromEnv('RL_PER_MINUTE', 5),
   RL_PER_DAY: positiveIntFromEnv('RL_PER_DAY', 30),
   RL_IP_SALT: optionalTrimmed,
   MAX_QUESTION_CHARS: positiveIntFromEnv('MAX_QUESTION_CHARS', 600),
 
-  PROMPT_VERSION: optionalTrimmed.transform((v) => v ?? 'v1'),
+  PROMPT_VERSION: optionalTrimmed
+    .transform((v) => v ?? DEFAULT_PROMPT_VERSION)
+    .refine((v) => PROMPT_VERSIONS.includes(v), {
+      message: `PROMPT_VERSION must be one of: ${PROMPT_VERSIONS.join(', ')}`,
+    }),
   CACHE_ENABLED: booleanFromEnv('CACHE_ENABLED', true),
 });
 
