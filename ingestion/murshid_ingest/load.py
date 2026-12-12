@@ -155,9 +155,71 @@ def load_book_to_supabase(
         f"[load] Activated book '{book.title}' v{next_version} "
         f"(id={new_book_id}, chunks={inserted_count})."
     )
+
+    # Cached answers quote and cite the previous version's chunks; drop them so students
+    # never get an answer built from text that is no longer active.
+    client.table("qa_cache").delete().eq("subject_id", book.subject_id).execute()
+    print(f"[load] Cleared cached answers for subject '{book.subject_id}'.")
     return {
         "dry_run": False,
         "book_id": new_book_id,
         "version": next_version,
         "chunk_count": inserted_count,
     }
+
+
+def _supabase_client():
+    settings = get_supabase_settings()
+    try:
+        from supabase import create_client
+    except ImportError as exc:
+        raise RuntimeError(
+            "supabase client is required. Run: pip install -r ingestion/requirements.txt"
+        ) from exc
+    return create_client(settings.url, settings.service_role_key)
+
+
+def list_book_versions(book: BookSpec) -> list[dict]:
+    """Print and return every loaded version of `book` (newest first)."""
+    client = _supabase_client()
+    rows = (
+        client.table("books")
+        .select("id, version, is_active, created_at")
+        .eq("subject_id", book.subject_id)
+        .eq("title", book.title)
+        .order("version", desc=True)
+        .execute()
+        .data
+        or []
+    )
+    for row in rows:
+        count = (
+            client.table("chunks").select("id", count="exact").eq("book_id", row["id"]).limit(1).execute().count
+        )
+        marker = "ACTIVE" if row.get("is_active") else "      "
+        print(f"[versions] {marker} v{row['version']}  chunks={count}  loaded={row['created_at'][:19]}  id={row['id']}")
+    if not rows:
+        print(f"[versions] No versions loaded for '{book.title}'.")
+    return rows
+
+
+def activate_existing_version(book: BookSpec, version: int) -> str:
+    """Roll forward/back to an already loaded version and clear the subject's answer cache."""
+    client = _supabase_client()
+    rows = (
+        client.table("books")
+        .select("id, version")
+        .eq("subject_id", book.subject_id)
+        .eq("title", book.title)
+        .eq("version", version)
+        .execute()
+        .data
+        or []
+    )
+    if not rows:
+        raise RuntimeError(f"Version v{version} of '{book.title}' is not loaded. Run `versions` to list them.")
+    book_id = rows[0]["id"]
+    client.rpc("activate_book_version", {"p_book_id": book_id}).execute()
+    client.table("qa_cache").delete().eq("subject_id", book.subject_id).execute()
+    print(f"[activate] '{book.title}' v{version} is now active (id={book_id}); cleared cached answers.")
+    return book_id

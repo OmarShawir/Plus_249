@@ -12,7 +12,7 @@ from .chunk import chunk_book
 from .clean import clean_book
 from .embed import embed_book
 from .extract import extract_book
-from .load import load_book_to_supabase
+from .load import activate_existing_version, list_book_versions, load_book_to_supabase
 from .report import generate_report
 from .structure import structure_book
 from .structure_toc import run_structure_from_toc
@@ -135,6 +135,18 @@ def _cmd_load(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_versions(args: argparse.Namespace) -> int:
+    for book, _ in _select_books(args.subject, args.book):
+        list_book_versions(book)
+    return 0
+
+
+def _cmd_activate(args: argparse.Namespace) -> int:
+    for book, _ in _select_books(args.subject, args.book):
+        activate_existing_version(book, args.version)
+    return 0
+
+
 def _cmd_report(args: argparse.Namespace) -> int:
     for book, _ in _select_books(args.subject, args.book):
         report_path = generate_report(
@@ -254,6 +266,15 @@ def build_parser() -> argparse.ArgumentParser:
     add_common_flags(p_load)
     p_load.add_argument("--dry-run", action="store_true", help="Validate without writing to Supabase.")
 
+    p_versions = sub.add_parser("versions", help="List loaded versions of a book in Supabase.")
+    add_common_flags(p_versions)
+
+    p_activate = sub.add_parser(
+        "activate", help="Activate an already loaded version (rollback) and clear cached answers."
+    )
+    add_common_flags(p_activate)
+    p_activate.add_argument("--version", type=int, required=True, help="Version number from `versions`.")
+
     p_report = sub.add_parser("report", help="Generate markdown quality report.")
     add_common_flags(p_report)
     p_report.add_argument("--sample-size", type=int, default=20)
@@ -289,6 +310,8 @@ def main(argv: Iterable[str] | None = None) -> int:
         "chunk": _cmd_chunk,
         "embed": _cmd_embed,
         "load": _cmd_load,
+        "versions": _cmd_versions,
+        "activate": _cmd_activate,
         "report": _cmd_report,
         "all": _cmd_all,
     }
