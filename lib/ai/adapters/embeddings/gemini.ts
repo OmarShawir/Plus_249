@@ -1,4 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
+import { toUpstreamError } from '../gemini-errors';
 import type { EmbeddingsAdapter } from './types';
 
 export class GeminiEmbeddingsAdapter implements EmbeddingsAdapter {
@@ -24,14 +25,19 @@ export class GeminiEmbeddingsAdapter implements EmbeddingsAdapter {
   }
 
   async embedQuery(text: string): Promise<number[]> {
-    const response = await this.client.models.embedContent({
-      model: this.model,
-      contents: text,
-      config: {
-        taskType: 'RETRIEVAL_QUERY',
-        outputDimensionality: this.dimensions,
-      },
-    });
+    let response;
+    try {
+      response = await this.client.models.embedContent({
+        model: this.model,
+        contents: text,
+        config: {
+          taskType: 'RETRIEVAL_QUERY',
+          outputDimensionality: this.dimensions,
+        },
+      });
+    } catch (err) {
+      throw toUpstreamError(err);
+    }
 
     const values = response.embeddings?.[0]?.values;
     if (!values || values.length === 0) {

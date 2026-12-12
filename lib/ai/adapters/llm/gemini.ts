@@ -1,4 +1,5 @@
 import { GoogleGenAI, type GenerateContentResponseUsageMetadata } from '@google/genai';
+import { toUpstreamError } from '../gemini-errors';
 import type { LlmAdapter, LlmEvent } from './types';
 
 export class GeminiLlmAdapter implements LlmAdapter {
@@ -23,6 +24,20 @@ export class GeminiLlmAdapter implements LlmAdapter {
     temperature: number;
     signal?: AbortSignal;
   }): AsyncIterable<LlmEvent> {
+    try {
+      yield* this.stream(input);
+    } catch (err) {
+      throw toUpstreamError(err);
+    }
+  }
+
+  private async *stream(input: {
+    system: string;
+    user: string;
+    maxOutputTokens: number;
+    temperature: number;
+    signal?: AbortSignal;
+  }): AsyncGenerator<LlmEvent> {
     const stream = await this.client.models.generateContentStream({
       model: this.model,
       contents: input.user,

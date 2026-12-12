@@ -5,6 +5,12 @@ import { createVectorStore } from '@/lib/ai/adapters/vectorstore';
 import type { AskDeps } from '@/lib/ai/ask.service';
 import { getMurshidConfig, type MurshidConfig } from '@/lib/ai/config';
 import type { FeedbackStore } from '@/lib/ai/feedback';
+import { CircuitBreaker, resilientEmbeddings, resilientLlm, type RetryOptions } from '@/lib/ai/resilience';
+
+/** Open after 3 consecutive provider failures; stay open at least 30 s (longer if the provider asks). */
+const BREAKER = { failureThreshold: 3, cooldownMs: 30_000 } as const;
+/** One quick retry for transient provider errors, before any output is streamed. */
+const RETRY: RetryOptions = { retries: 1, delayMs: 700 };
 
 export interface MurshidRuntime {
   config: MurshidConfig;
@@ -19,8 +25,12 @@ export function createRuntime(config: MurshidConfig): MurshidRuntime {
     config,
     feedback: db.feedback,
     deps: {
-      llm: createLlmAdapter(config),
-      embeddings: createEmbeddingsAdapter(config),
+      llm: resilientLlm(createLlmAdapter(config), new CircuitBreaker('llm', BREAKER), RETRY),
+      embeddings: resilientEmbeddings(
+        createEmbeddingsAdapter(config),
+        new CircuitBreaker('embeddings', BREAKER),
+        RETRY
+      ),
       store: createVectorStore(config),
       rateLimit: db.rateLimit,
       cache: db.cache,
