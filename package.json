@@ -9,7 +9,8 @@
     "lint": "next lint",
     "test": "vitest run",
     "ask": "tsx scripts/ask-cli.ts",
-    "eval": "tsx eval/run-eval.ts"
+    "eval": "tsx eval/run-eval.ts",
+    "feedback:export": "tsx scripts/feedback-to-eval.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

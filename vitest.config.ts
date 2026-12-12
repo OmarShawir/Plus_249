@@ -9,6 +9,6 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['lib/**/*.test.ts', 'eval/**/*.test.ts'],
+    include: ['lib/**/*.test.ts', 'eval/**/*.test.ts', 'scripts/**/*.test.ts'],
   },
 });

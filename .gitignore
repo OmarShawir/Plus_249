@@ -42,5 +42,7 @@ ingestion/.venv/
 __pycache__/
 *.pyc
 eval/reports/
+# Drafts from student feedback hold real student questions.
+eval/questions/drafts/
 *.pdf
 *.log
